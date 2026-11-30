@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="Viper/viper-logo.png">
+<title>Venomous Snakes | ScaleWise Education</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site-theme.css">
+<link rel="stylesheet" href="css/viper.css">
+<style>
+  .viper-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: var(--viper-void);
+    transition: opacity 900ms ease, visibility 900ms ease;
+  }
+  .viper-intro video {
+    width: var(--viper-logo-size);
+    height: auto;
+  }
+  .viper-intro.flying video,
+  .viper-intro.flying .viper-intro-skip {
+    visibility: hidden;
+  }
+  .viper-flying-logo {
+    position: fixed;
+    z-index: 10000;
+    margin: 0;
+    height: auto;
+    pointer-events: none;
+    transform-origin: 0 0;
+    filter: drop-shadow(0 0 28px rgba(232, 115, 44, 0.45));
+  }
+  body.viper-intro-playing .viper-hero-logo {
+    visibility: hidden;
+  }
+  .viper-intro-skip {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    border: 1px solid rgba(255, 250, 240, 0.5);
+    border-radius: 999px;
+    background: transparent;
+    color: #fffaf0;
+    padding: 10px 20px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .viper-intro-enter {
+    position: absolute;
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--viper-orange), var(--viper-crimson));
+    color: var(--viper-cream);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 40px rgba(232, 115, 44, 0.45);
+  }
+  .viper-intro-enter[hidden] { display: none; }
+  .viper-intro.done {
+    opacity: 0;
+    visibility: hidden;
+  }
+  body.viper-intro-playing {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .viper-intro { transition: none; }
+  }
+</style>
+</head>
+<body class="stub-page viper-page viper-intro-playing">
+
+<div class="viper-intro" id="viper-intro" aria-hidden="true">
+  <video id="viper-intro-media" src="Viper/video/logo-spin-transition.webm" muted playsinline preload="auto"></video>
+  <audio id="viper-intro-audio" src="Viper/video/Rattlesnake%20Tail%20Rattles%20Sound%20Effect%20-%20Sound%20Effect%20Database.mp3" preload="auto"></audio>
+  <button type="button" class="viper-intro-enter" id="viper-intro-enter" hidden>Enter</button>
+  <button type="button" class="viper-intro-skip" id="viper-intro-skip">Skip</button>
+</div>
+
+<header class="site-header">
+  <div class="nav-wrapper">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="ScaleWise Education logo" onerror="this.style.display='none'">
+      ScaleWise Education
+    </a>
+    <ul class="viper-nav">
+      <li><a href="index.html" class="viper-nav-btn">Return to Main Site</a></li>
+      <li><a href="viper-booking.html" class="viper-nav-btn viper-nav-btn-primary">Viper Easter Egg</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <img src="Viper/viper-logo.png" alt="Viper logo: a coiled snake around a slit-pupil eye" class="viper-hero-logo">
+        <div>
+          <h1>Venomous Snakes: Respect, Not Fear</h1>
+          <p>A little corner of ScaleWise Education for the snakes that get a lot of attention. The more we understand them, the better we can share the outdoors safely.</p>
+          <p class="placeholder-note viper-easter-egg-note"><strong>Easter egg page:</strong> This page is here just for fun. ScaleWise Education does not currently offer venomous-snake programs.</p>
+        </div>
+      </div>
+
+      <h2>Venom is a tool, not a villain origin story</h2>
+      <p>Snake venom is a complex mixture of substances that helps a snake catch and digest prey. Venom is not a sign that a snake is angry or looking for a reason to chase people. Snakes generally want to avoid us, and bites most often happen when a snake is accidentally approached, cornered, or handled.</p>
+      <p>Venomous snakes still deserve the same respect as other wildlife: observe from far away, let them move along, and never try to touch or capture them.</p>
+
+      <h2>Arizona's venomous neighbors</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Rattlesnakes</h3>
+          <p>Arizona is home to several rattlesnake species. They use a rattle as a warning signal, but a rattlesnake may not always rattle before you notice it. Never rely on sound to decide whether an area is safe.</p>
+        </div>
+        <div class="card">
+          <h3>Coral snakes</h3>
+          <p>Western coral snakes also live in parts of Arizona. They are secretive and are not commonly encountered. Don't use color rhymes or close-up pattern checks to identify a snake; look from a safe distance and leave identification to a qualified person.</p>
+        </div>
+      </div>
+      <figure class="viper-color-spectrum">
+        <img src="Viper/video/rattle-snake-colors.png" alt="Rattlesnake color spectrum chart ranging from pale gray and black through olive, yellow, tan, brown, orange, red, and pink tones" loading="lazy">
+        <figcaption><strong>Fun fact:</strong> Rattlesnakes come in a surprising range of colors, from pale gray and black to olive, yellow, tan, orange, red, and pink. This chart shows that variety; it isn't a species-identification guide.</figcaption>
+      </figure>
+
+      <h2>Quick myth check</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Myth: Snakes chase people</h3>
+          <p><strong>Reality:</strong> A snake may move toward cover or an exit that happens to be near a person. Give it room and a clear way to move away; don't follow it.</p>
+        </div>
+        <div class="card">
+          <h3>Myth: You need to identify it up close</h3>
+          <p><strong>Reality:</strong> You don't. If you can't confidently tell what it is from where you are, keep your distance. A closer look is never worth the risk.</p>
+        </div>
+      </div>
+
+      <h2>If you spot a snake</h2>
+      <ul>
+        <li>Stop, stay calm, and slowly give the snake plenty of space.</li>
+        <li>Keep children and pets away, and do not block the snake's route away.</li>
+        <li>Don't touch, move, corner, or try to kill it.</li>
+        <li>If it is somewhere people cannot safely avoid, contact a qualified local wildlife or snake-removal professional.</li>
+      </ul>
+      <p><strong>When in doubt, don't approach.</strong> A photo is optional; your distance is not.</p>
+
+      <div class="card viper-alert">
+        <h3>If someone may have been bitten</h3>
+        <p>Call emergency services immediately and follow the dispatcher’s instructions. Keep the person as still and calm as possible, and do not attempt home remedies or try to catch the snake. This page is for education and is not a substitute for emergency medical care.</p>
+      </div>
+
+      <h2>The ScaleWise takeaway</h2>
+      <p>Venomous does not mean evil, and respect does not mean getting close. Give wild snakes space, let trained professionals handle removal when needed, and help these important animals stay part of a healthy ecosystem.</p>
+      <p><a href="species.html">Explore more about Arizona species and safe coexistence</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p><a href="admin.html" class="admin-link" aria-label="Admin login">&copy;</a> 2026 ScaleWise Education. All rights reserved. | <a href="legal.html">Privacy Policy &amp; Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  (function () {
+    var intro = document.getElementById('viper-intro');
+    var media = document.getElementById('viper-intro-media');
+    var audio = document.getElementById('viper-intro-audio');
+    var enterBtn = document.getElementById('viper-intro-enter');
+    var heroLogo = document.querySelector('.viper-hero-logo');
+    var finished = false;
+    var flyingLogo = null;
+    var flight = null;
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    function fadeOutAudio() {
+      if (audio.paused) return;
+      var step = setInterval(function () {
+        audio.volume = Math.max(0, audio.volume - 0.1);
+        if (audio.volume <= 0) {
+          clearInterval(step);
+          audio.pause();
+        }
+      }, 60);
+    }
+
+    function reveal() {
+      if (finished) return;
+      finished = true;
+      if (flight) flight.cancel();
+      if (flyingLogo) flyingLogo.remove();
+      intro.classList.add('done');
+      document.body.classList.remove('viper-intro-playing');
+      media.pause();
+      fadeOutAudio();
+    }
+
+    // Glide the logo from where the video played to the hero logo's spot, then fade the page in.
+    function flyLogoHome() {
+      if (finished || flight) return;
+      if (!heroLogo || typeof heroLogo.animate !== 'function') return reveal();
+
+      window.scrollTo(0, 0);
+      var from = media.getBoundingClientRect();
+      var to = heroLogo.getBoundingClientRect();
+
+      flyingLogo = heroLogo.cloneNode(false);
+      flyingLogo.className = 'viper-flying-logo';
+      flyingLogo.alt = '';
+      flyingLogo.style.left = from.left + 'px';
+      flyingLogo.style.top = from.top + (from.height - from.width) / 2 + 'px';
+      flyingLogo.style.width = from.width + 'px';
+      document.body.appendChild(flyingLogo);
+      intro.classList.add('flying');
+
+      var dx = to.left - from.left;
+      var dy = to.top - parseFloat(flyingLogo.style.top);
+      var scale = to.width / from.width;
+
+      flight = flyingLogo.animate([
+        { transform: 'translate(0, 0) scale(1)' },
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')' }
+      ], { duration: 1100, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+
+      function land() {
+        if (finished) return;
+        finished = true;
+        // Hero logo becomes visible underneath, so swapping out the flying copy is seamless.
+        document.body.classList.remove('viper-intro-playing');
+        flyingLogo.remove();
+        intro.classList.add('done');
+        fadeOutAudio();
+      }
+      flight.onfinish = land;
+      // Animations pause in background tabs; never leave the visitor stuck on the intro.
+      setTimeout(land, 1400);
+    }
+
+    document.getElementById('viper-intro-skip').addEventListener('click', reveal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') reveal();
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveal();
+      return;
+    }
+
+    media.addEventListener('ended', flyLogoHome);
+    // Missing file or blocked autoplay should never trap visitors on the intro.
+    media.addEventListener('error', reveal);
+
+    function startIntro() {
+      media.currentTime = 0;
+      audio.currentTime = 0;
+      var videoPlay = media.play();
+      if (videoPlay && videoPlay.catch) videoPlay.catch(reveal);
+      // A missing or broken sound file shouldn't stop the animation.
+      var audioPlay = audio.play();
+      if (audioPlay && audioPlay.catch) audioPlay.catch(function () {});
+    }
+
+    enterBtn.addEventListener('click', function () {
+      enterBtn.hidden = true;
+      startIntro();
+    });
+
+    // Browsers block sound until the visitor interacts, so probe first and ask for a click if needed.
+    var probe = audio.play();
+    if (probe && probe.then) {
+      probe.then(function () {
+        startIntro();
+      }).catch(function (err) {
+        if (err && err.name === 'NotAllowedError') {
+          enterBtn.hidden = false;
+          enterBtn.focus();
+        } else {
+          startIntro();
+        }
+      });
+    } else {
+      startIntro();
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,49 +1,68 @@
 (function () {
-  var photos = Array.from(document.querySelectorAll('.test-crew-card img')).map(function (img) {
+  var originals = Array.from(document.querySelectorAll('.test-crew-card img')).map(function (img) {
     return { img: img, source: decodeURI(img.getAttribute('src')) };
   });
-  if (!photos.length) return;
+  if (!originals.length) return;
 
-  fetch('images/round-about/manifest.json', { cache: 'no-cache' })
+  var manifestRequest = fetch('images/round-about/manifest.json', { cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('Could not load the animal image manifest.');
       return response.json();
     })
-    .then(function (manifest) {
-      var animals = manifest.animals;
+    .catch(function (error) {
+      console.error('Crew photo rotation failed:', error);
+      return null;
+    });
+
+  Promise.all([Promise.resolve(window.scalewiseHomepageReady), manifestRequest])
+    .then(function (results) {
+      var manifest = results[1];
+      var animals = manifest && manifest.animals;
       if (!animals || typeof animals !== 'object') {
-        throw new Error('The animal image manifest has no animal photo lists.');
+        animals = {};
+      }
+      if (manifest && !Object.keys(animals).length) {
+        console.error('Crew photo rotation failed:', new Error('The animal image manifest has no animal photo lists.'));
       }
 
-      var cards = photos.map(function (photo) {
+      var cards = window.scalewiseCrewUnified ? [] : originals.map(function (photo, index) {
         var source = photo.source;
         var animal = Object.keys(animals).find(function (name) {
           return source.indexOf('images/round-about/' + name + '/') === 0;
         });
         if (!animal || !Array.isArray(animals[animal]) || !animals[animal].length) {
-          throw new Error('No animal photo list found for ' + source);
+          if (manifest && Object.keys(animals).length) console.error('Crew photo rotation failed:', new Error('No animal photo list found for ' + source));
         }
-        return { img: photo.img, animal: animal, source: source };
+        var overridden = Boolean(photo.img.getAttribute('data-home-override'));
+        var base = overridden ? [{ url: photo.img.src, alt: photo.img.alt }] :
+          (animal && animals[animal] ? animals[animal].map(function (url) {
+            return { url: encodeURI(url), alt: photo.img.alt };
+          }) : [{ url: photo.img.src, alt: photo.img.alt }]);
+        return { img: photo.img, id: animal || 'original-' + index, source: overridden ? photo.img.src : encodeURI(source),
+          overridden: overridden, photos: base.concat(photo.img.scalewiseExtraPhotos || []) };
+      });
+      Array.from(document.querySelectorAll('.test-crew-card img')).slice(window.scalewiseCrewUnified ? 0 : originals.length).forEach(function (img, index) {
+        cards.push({ img: img, id: 'added-' + index + ':' + img.src, source: img.src, overridden: false,
+          photos: [{ url: img.src, alt: img.alt }].concat(img.scalewiseExtraPhotos || []) });
       });
 
       function showPhotos() {
         cards.forEach(function (card) {
-          if (card.img.getAttribute('data-home-override')) return;
-          var key = 'scalewise-crew-photo:' + card.animal;
+          if (!card.overridden && card.img.getAttribute('data-home-override')) return;
+          var key = 'scalewise-crew-photo:' + card.id;
           var previous = card.source;
           try {
             previous = window.sessionStorage.getItem(key) || previous;
           } catch (error) {
             console.warn('Could not read the previous animal photo:', error);
           }
-          var images = animals[card.animal];
-          var choices = images.filter(function (src) { return src !== previous; });
-          if (!choices.length) choices = images;
-          var selected = choices[Math.floor(Math.random() * choices.length)];
-          card.img.src = encodeURI(selected);
-          card.source = selected;
+          var previousIndex = card.photos.findIndex(function (photo) { return photo.url === previous; });
+          var selected = card.photos[(previousIndex + 1) % card.photos.length];
+          card.img.src = selected.url;
+          card.img.alt = selected.alt;
+          card.source = selected.url;
           try {
-            window.sessionStorage.setItem(key, selected);
+            window.sessionStorage.setItem(key, selected.url);
           } catch (error) {
             console.warn('Could not remember the animal photo:', error);
           }
@@ -52,9 +71,13 @@
 
       showPhotos();
       window.addEventListener('pageshow', function (event) {
-        // Back/forward navigation can restore the page without running scripts again.
         if (event.persisted) showPhotos();
       });
+      var seconds = window.scalewiseCrewRotationSeconds || 0;
+      var motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (seconds > 0) setInterval(function () {
+        if (!motion || !motion.matches) showPhotos();
+      }, seconds * 1000);
     })
     .catch(function (error) {
       console.error('Crew photo rotation failed:', error);

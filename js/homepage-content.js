@@ -44,6 +44,54 @@
           if (!allowed) throw new Error('A homepage photo URL is not allowed.');
         }
       });
+      var crewGrid;
+      var originalCrew;
+      var unifiedCrew = false;
+      if (content.crew !== undefined) {
+        var crew = content.crew;
+        unifiedCrew = crew && Object.prototype.hasOwnProperty.call(crew, 'animals');
+        crewGrid = document.querySelector('.test-crew-grid');
+        originalCrew = crewGrid && crewGrid.querySelectorAll('.test-crew-card');
+        if (!crew || (unifiedCrew ? !Array.isArray(crew.animals) : (!Array.isArray(crew.originals) || crew.originals.length !== 2 ||
+            crew.originals.some(function (value) { return typeof value !== 'boolean'; }) ||
+            !Array.isArray(crew.additions))) || !originalCrew || originalCrew.length !== 2 ||
+            (crew.layout !== undefined && crew.layout !== 'grid' && crew.layout !== 'carousel') ||
+            (crew.columns !== undefined && (!Number.isInteger(crew.columns) || crew.columns < 1 || crew.columns > 4)) ||
+            (crew.carousel_seconds !== undefined && (!Number.isInteger(crew.carousel_seconds) || crew.carousel_seconds < 0 || crew.carousel_seconds > 2147483)) ||
+            (crew.rotation_seconds !== undefined && (!Number.isInteger(crew.rotation_seconds) || crew.rotation_seconds < 0 || crew.rotation_seconds > 2147483))) {
+          throw new Error('Published crew information is invalid.');
+        }
+        function validateCrewPhoto(photo) {
+          if (!photo || typeof photo.alt !== 'string' || !photo.alt.trim() ||
+              typeof photo.url !== 'string') throw new Error('A published crew photo is invalid.');
+          var localPath = decodeURI(flaskPreview ? photo.url.replace(/^\/website\/home\/assets\//, '') : photo.url);
+          if (unifiedCrew && !localPath.includes('..') &&
+              /^images\/round-about\/[A-Za-z0-9 _-]+\/[A-Za-z0-9 _.-]+\.(png|jpe?g|webp)$/i.test(localPath)) return;
+          var url = new URL(photo.url, window.location.href);
+          var prefix = flaskPreview ? '/website/home/photo/' : (webPreview
+            ? '/storage/v1/object/sign/scalewise-homepage-drafts/'
+            : '/storage/v1/object/public/scalewise-homepage-public/');
+          if (url.origin !== (flaskPreview ? window.location.origin : projectUrl) || url.pathname.indexOf(prefix) !== 0) {
+            throw new Error('A crew photo URL is not allowed.');
+          }
+        }
+        if (crew.original_photos !== undefined &&
+            (!Array.isArray(crew.original_photos) || crew.original_photos.length !== 2 ||
+             crew.original_photos.some(function (list) { return !Array.isArray(list); }))) {
+          throw new Error('Published crew photos are invalid.');
+        }
+        (crew.original_photos || [[], []]).forEach(function (list) { list.forEach(validateCrewPhoto); });
+        (unifiedCrew ? crew.animals : crew.additions).forEach(function (animal) {
+          if (!animal || typeof animal.name !== 'string' || !animal.name.trim() ||
+              typeof animal.description !== 'string' || !animal.description.trim() ||
+              (unifiedCrew && typeof animal.visible !== 'boolean') ||
+              (animal.extra_photos !== undefined && !Array.isArray(animal.extra_photos))) {
+            throw new Error('A published crew animal is invalid.');
+          }
+          validateCrewPhoto(animal.photo);
+          (animal.extra_photos || []).forEach(validateCrewPhoto);
+        });
+      }
       fields.forEach(function (element) {
         element.textContent = content.fields[element.getAttribute('data-home-field')];
       });
@@ -59,6 +107,33 @@
           element.setAttribute('data-home-override', 'true');
         }
       });
+      if (crewGrid) {
+        crewGrid.style.setProperty('--crew-columns', crew.columns === undefined ? 2 : crew.columns);
+        window.scalewiseCrewLayout = crew.layout || 'grid';
+        window.scalewiseCrewColumns = crew.columns === undefined ? 2 : crew.columns;
+        window.scalewiseCrewCarouselSeconds = crew.carousel_seconds === undefined ? 5 : crew.carousel_seconds;
+        window.scalewiseCrewRotationSeconds = crew.rotation_seconds || 0;
+        window.scalewiseCrewUnified = unifiedCrew;
+        if (unifiedCrew) crewGrid.replaceChildren();
+        else originalCrew.forEach(function (card, index) {
+            card.hidden = !crew.originals[index];
+            card.querySelector('img').scalewiseExtraPhotos = (crew.original_photos || [[], []])[index];
+          });
+        (unifiedCrew ? crew.animals : crew.additions).forEach(function (animal) {
+          var card = document.createElement('article');
+          card.className = 'test-crew-card';
+          card.hidden = unifiedCrew && !animal.visible;
+          var image = document.createElement('img');
+          image.src = animal.photo.url;
+          image.alt = animal.photo.alt;
+          image.loading = 'lazy';
+          image.scalewiseExtraPhotos = animal.extra_photos || [];
+          var title = document.createElement('h3');
+          title.textContent = animal.name + ' ' + animal.description;
+          card.append(image, title);
+          crewGrid.append(card);
+        });
+      }
       if (webPreview) {
         var banner = document.createElement('div');
         banner.setAttribute('role', 'status');

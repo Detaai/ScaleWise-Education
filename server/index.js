@@ -42,6 +42,8 @@ app.use('/css', express.static(path.join(ROOT, 'css')));
 app.use('/js', express.static(path.join(ROOT, 'js')));
 app.use('/images', express.static(path.join(ROOT, 'images')));
 app.use('/documents', express.static(path.join(ROOT, 'documents')));
+// Express mount paths are case-insensitive, so disable directory index/redirect to keep /viper routed to the page.
+app.use('/Viper', express.static(path.join(ROOT, 'Viper'), { index: false, redirect: false }));
 
 app.use('/admin', adminRoutes);
 app.use('/api/adoptions', adoptionRoutes);

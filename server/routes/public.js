@@ -40,6 +40,17 @@ router.get('/test-home.html', (req, res) => {
   res.sendFile(path.join(__dirname, '..', '..', 'test-home.html'));
 });
 
+// Secret venomous-snake page: URL-only, not linked from navigation.
+router.get(['/viper', '/viper.html'], (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, '..', '..', 'viper.html'));
+});
+
+router.get(['/viper-booking', '/viper-booking.html'], (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, '..', '..', 'viper-booking.html'));
+});
+
 // All other pages, keeping the original .html URLs so existing links keep working.
 router.get('/:slug.html', (req, res, next) => {
   if (req.params.slug === '_admin' || req.params.slug === 'admin') return next();

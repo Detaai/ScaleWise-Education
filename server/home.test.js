@@ -89,6 +89,15 @@ test('single-photo animals retain their photo', async () => {
   });
 });
 
+test('a published crew photo is not replaced on a cached return', async () => {
+  const page = await loadPage(animals);
+  page.photos[0].src = 'https://example.com/published.png';
+  page.photos[0]['data-home-override'] = 'true';
+  page.events.pageshow({ persisted: true });
+  assert.equal(page.photos[0].src, 'https://example.com/published.png');
+  assert.notEqual(page.photos[1].src, 'https://example.com/published.png');
+});
+
 test('blocked storage is reported without preventing photo selection', async () => {
   const page = await loadPage(animals, new Map(), { blockStorage: true });
   assert.deepEqual(page.errors, []);

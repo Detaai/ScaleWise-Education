@@ -180,7 +180,7 @@ ${sectionsHtml}
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:ScaleWiseEducation@gmail.com">ScaleWiseEducation@gmail.com</a></li>
-          <li>Mohave County &amp; Kingman, AZ</li>
+          <li>Mohave County, AZ</li>
         </ul>
       </div>
     </div>

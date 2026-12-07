@@ -4,7 +4,7 @@
   "description": "",
   "main": "server/index.js",
   "scripts": {
-    "build": "node server/animal-images.js",
+    "build": "node server/animal-images.js && node server/build-admin.js",
     "dev:photos": "node server/animal-images.js --watch",
     "prestart": "node server/animal-images.js",
     "prepack": "node server/animal-images.js",
@@ -16,11 +16,15 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "archiver": "^8.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.3",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
     "multer": "^2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

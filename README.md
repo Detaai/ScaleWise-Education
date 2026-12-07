@@ -1,5 +1,51 @@
 # ScaleWise Education CMS
 
+## Website homepage administration
+
+The browser admin at `/admin` offers **Edit homepage**, **Show or hide pages**, and **Private files**
+using Supabase Auth.
+Save a private draft, preview the last saved draft, and publish it when ready.
+The same admin also has private file storage for approved administrators.
+Other pages, bookings, and the Flask animal-record tools have not been migrated.
+The older Node CMS below is separate and does not share this homepage data.
+
+Setup:
+
+1. Run the sibling `Server/database/homepage_supabase.sql` in the Supabase SQL
+   Editor, followed by `server/supabase-web-admin.sql`. If the first script is
+   run again, reapply the second script to restore browser-admin photo access.
+2. Run `server/supabase-records-storage.sql` to create the private records bucket
+   and administrator-only policies, then `server/supabase-menu-settings.sql` to
+   set up the public menu settings and admin-only updates.
+3. Create an account in Supabase Authentication and explicitly grant it access
+   by inserting its user ID into `public.scalewise_admins` in the SQL Editor.
+   Authentication alone does not grant administrator access. Keep service-role
+   keys private and never put them in the website.
+4. Run `npm ci` and `npm run build`, then serve the site over HTTP. Locally,
+   open `/admin` or `/admin/index.html`. For GitHub Pages, the Actions workflow
+   builds the admin bundle; deploy these changes before using `/admin` online.
+   Set Pages **Source** to **GitHub Actions**.
+
+The browser session lasts until sign-out or the browser session ends. Photo
+replacements remain in storage; this editor does not delete old uploads.
+The Flask app's backups do not include Supabase data or photos: arrange separate
+Supabase backups. Publishing changes Supabase content, not the deployed files.
+The separate Flask editor can still manage the same homepage using its server
+credentials; see its README for details.
+
+Open **Private files** in the admin to upload, view, download, rename,
+and delete files. All approved administrators have access. Files are limited to
+50 MB each; images and PDFs can be viewed in the browser, and other file types
+can be downloaded. Files here are separate from homepage photos and the Flask
+app's local uploads; existing files are not automatically copied. Deletion is
+permanent. Supabase storage requires its own backup strategy.
+
+Use **Show or hide pages** to choose which existing links appear in the main
+menu. Saving applies the choice when visitors load or return to a page. Hidden
+pages remain accessible by direct link and may still be linked elsewhere;
+this is not a privacy or access-control feature. Adoptions is hidden by default
+on a new setup; check it to show the link in the menu.
+
 This project now runs as a Node.js/Express site with a SQLite-backed admin CMS.
 The original HTML pages were imported into `data/scalewise.db`, while the
 original files are preserved in `legacy-static-backup/`.
@@ -59,8 +105,9 @@ For GitHub Pages, `.github/workflows/pages.yml` scans the photo folders and
 deploys the static site on every push to `main`. In the repository's
 **Settings > Pages > Build and deployment**, set **Source** to **GitHub Actions**
 (instead of **Deploy from a branch**) to use this workflow. Push the workflow,
-generator, and photos together. No dependency installation or manual photo-list
-updates are needed for this deployment. The Node CMS, database, and private
+generator, and photos together. The workflow installs dependencies and builds
+the admin bundle automatically; manual photo-list updates are not needed.
+The Node CMS, database, and private
 adoption uploads are not included in the generated Pages artifact.
 An animal with only one photo keeps that photo. CMS and published pages also
 support this behavior when their saved home content includes the crew cards;

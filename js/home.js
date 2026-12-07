@@ -1,5 +1,7 @@
 (function () {
-  var photos = document.querySelectorAll('.test-crew-card img');
+  var photos = Array.from(document.querySelectorAll('.test-crew-card img')).map(function (img) {
+    return { img: img, source: decodeURI(img.getAttribute('src')) };
+  });
   if (!photos.length) return;
 
   fetch('images/round-about/manifest.json', { cache: 'no-cache' })
@@ -13,19 +15,20 @@
         throw new Error('The animal image manifest has no animal photo lists.');
       }
 
-      var cards = Array.from(photos).map(function (img) {
-        var source = decodeURI(img.getAttribute('src'));
+      var cards = photos.map(function (photo) {
+        var source = photo.source;
         var animal = Object.keys(animals).find(function (name) {
           return source.indexOf('images/round-about/' + name + '/') === 0;
         });
         if (!animal || !Array.isArray(animals[animal]) || !animals[animal].length) {
           throw new Error('No animal photo list found for ' + source);
         }
-        return { img: img, animal: animal, source: source };
+        return { img: photo.img, animal: animal, source: source };
       });
 
       function showPhotos() {
         cards.forEach(function (card) {
+          if (card.img.getAttribute('data-home-override')) return;
           var key = 'scalewise-crew-photo:' + card.animal;
           var previous = card.source;
           try {

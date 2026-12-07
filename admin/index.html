@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>ScaleWise Admin</title>
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin-bundle.js"></script>
+</head>
+<body>
+  <div class="frame">
+    <header class="topbar">
+      <a class="brand" href="../index.html"><img src="../images/logo.png" alt=""><span><b>ScaleWise</b><small>EDUCATION / WEBSITE ADMIN</small></span></a>
+      <button id="signout" class="button quiet" type="button" hidden>Sign out</button>
+    </header>
+    <main>
+      <section id="login" class="panel login-panel" hidden>
+        <div class="eyebrow">PRIVATE ACCESS</div>
+        <h1>Welcome back.</h1>
+        <p>Sign in with your approved administrator account.</p>
+        <form id="login-form" class="form-stack">
+          <label>Email<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button primary" type="submit">Sign in</button>
+        </form>
+      </section>
+      <section id="workspace" hidden>
+        <div id="admin-home">
+          <div class="heading"><div><h1>What would you like to do?</h1></div></div>
+          <div class="admin-choices">
+            <a class="panel choice" href="#home-editor"><h2>Edit homepage</h2><p>Change text and photos on your homepage.</p><span>Open editor →</span></a>
+            <a class="panel choice" href="#menu-settings"><h2>Show or hide pages</h2><p>Choose which pages appear in the menu.</p><span>Manage menu →</span></a>
+            <a class="panel choice" href="#file-storage"><h2>Private files</h2><p>Upload and manage your private files.</p><span>Open files →</span></a>
+          </div>
+          <a class="button quiet" href="../index.html">View website</a>
+        </div>
+        <section id="home-editor" hidden>
+        <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Edit homepage</h1></div></div>
+        <p>Make your changes, save a draft, then preview or publish it.</p>
+        <form id="editor" class="form-stack">
+          <div id="field-groups"></div>
+          <details class="panel">
+            <summary>Homepage photos</summary>
+            <p>Choose JPEG, PNG, or WebP images up to 10 MB. Custom crew photos replace their automatic photo rotation.</p>
+            <div id="photo-fields" class="photo-grid"></div>
+          </details>
+          <div class="actions">
+            <button class="button primary" id="save" type="submit">Save draft</button>
+            <button class="button" id="preview" type="button">Preview saved draft</button>
+            <button class="button" id="publish" type="button">Publish saved draft</button>
+          </div>
+        </form>
+        </section>
+        <section id="menu-settings" hidden>
+          <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Show or hide pages</h1></div></div>
+          <div class="panel">
+            <p>Uncheck a page to hide its link from the menu. The page and its direct link will still work.</p>
+            <form id="menu-form">
+              <div id="menu-pages" class="menu-pages"></div>
+              <div class="actions">
+                <button class="button primary" id="menu-save" type="submit" disabled>Save menu</button>
+                <button class="button quiet" id="menu-reload" type="button">Reload settings</button>
+              </div>
+            </form>
+            <p id="menu-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="file-storage" hidden>
+          <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Private files</h1></div></div>
+          <div class="panel storage-panel">
+          <p>Only approved admins can access these files. They are separate from homepage photos and the old Server app.</p>
+          <form id="file-upload" class="actions">
+            <label>Choose a file (up to 50 MB)<input type="file" name="file" required></label>
+            <button class="button primary" type="submit">Upload file</button>
+            <button class="button quiet" id="file-refresh" type="button">Refresh list</button>
+          </form>
+          <p id="file-status" role="status" aria-live="polite"></p>
+          <div id="file-list"></div>
+          </div>
+        </section>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript><p class="error">JavaScript is required to sign in and edit the website.</p></noscript>
+    </main>
+    <footer>AUTHORIZED PERSONNEL ONLY <span>·</span> SCALEWISE EDUCATION</footer>
+  </div>
+</body>
+</html>

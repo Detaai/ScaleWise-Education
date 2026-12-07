@@ -96,6 +96,7 @@ img { max-width: 100%; display: block; }
   padding: 0;
   white-space: nowrap;
 }
+.nav-links li[hidden] { display: none; }
 
 .nav-links a {
   color: var(--color-gold);

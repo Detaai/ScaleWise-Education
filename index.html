@@ -45,6 +45,7 @@
       <li><a href="species.html">Species</a></li>
       <li><a href="conservation.html">Conservation</a></li>
       <li><a href="animal-care.html">Animal Care</a></li>
+      <li hidden><a href="adoption.html">Adoptions</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="reviews.html">Reviews</a></li>
       <li><a href="safety.html">Safety &amp; Policies</a></li>
@@ -56,49 +57,49 @@
 <main>
 
   <!-- Hero: name + logo, short description, CTA -->
-  <section class="hero">
+  <section class="hero" data-home-photo="hero" data-home-background="true" data-home-label="Hero background photo">
     <div class="container test-hero-content">
-      <p class="test-eyebrow">Wildlife education in the desert Southwest</p>
-      <h1>A little curiosity.<br>A whole new <em>connection.</em></h1>
-      <p class="test-hero-description">Meet remarkable animals. Discover their world. Hands-on reptile and wildlife education that inspires understanding, respect, and a love for the wild.</p>
+      <p class="test-eyebrow" data-home-field="hero_eyebrow" data-home-label="Hero eyebrow">Wildlife education in the desert Southwest</p>
+      <h1><span data-home-field="hero_heading_1" data-home-label="Hero heading, first line">A little curiosity.</span><br><span data-home-field="hero_heading_2" data-home-label="Hero heading, second line">A whole new</span> <em data-home-field="hero_heading_emphasis" data-home-label="Hero heading, emphasized word">connection.</em></h1>
+      <p class="test-hero-description" data-home-field="hero_description" data-home-label="Hero description">Meet remarkable animals. Discover their world. Hands-on reptile and wildlife education that inspires understanding, respect, and a love for the wild.</p>
       <div class="test-hero-actions">
-        <a href="contact.html" class="btn btn-primary">Book an experience <span aria-hidden="true">&rarr;</span></a>
-        <a href="#test-animals" class="btn btn-outline">Meet our animals</a>
+        <a href="contact.html" class="btn btn-primary"><span data-home-field="hero_button_1" data-home-label="Hero booking button">Book an experience</span> <span aria-hidden="true">&rarr;</span></a>
+        <a href="#test-animals" class="btn btn-outline" data-home-field="hero_button_2" data-home-label="Hero animals button">Meet our animals</a>
       </div>
-      <p class="test-hero-location"><span aria-hidden="true">&#9679;</span> Mohave County, Arizona</p>
+      <p class="test-hero-location"><span aria-hidden="true">&#9679;</span> <span data-home-field="hero_location" data-home-label="Hero location">Mohave County, Arizona</span></p>
     </div>
-    <div class="test-hero-caption"><span>Discover the extraordinary</span><strong>Closer to nature. Closer to understanding.</strong></div>
+    <div class="test-hero-caption"><span data-home-field="hero_caption" data-home-label="Hero caption">Discover the extraordinary</span><strong data-home-field="hero_caption_detail" data-home-label="Hero caption detail">Closer to nature. Closer to understanding.</strong></div>
   </section>
 
   <div class="test-values-strip">
-    <span>Learn with curiosity</span><span aria-hidden="true">&#10022;</span>
-    <span>Connect with wildlife</span><span aria-hidden="true">&#10022;</span>
-    <span>Protect what matters</span>
+    <span data-home-field="value_1" data-home-label="First value">Learn with curiosity</span><span aria-hidden="true">&#10022;</span>
+    <span data-home-field="value_2" data-home-label="Second value">Connect with wildlife</span><span aria-hidden="true">&#10022;</span>
+    <span data-home-field="value_3" data-home-label="Third value">Protect what matters</span>
   </div>
 
   <!-- What makes us different -->
   <section class="section test-difference">
     <div class="container">
       <div class="section-title">
-        <p class="test-eyebrow">More than a presentation</p>
-        <h2>What Makes Us Different</h2>
-        <p>At ScaleWise Education, we believe the best way to understand wildlife is to experience it. Our programs combine hands-on learning with responsible animal handling, natural history, and conservation education.</p>
+        <p class="test-eyebrow" data-home-field="difference_eyebrow" data-home-label="Introduction eyebrow">More than a presentation</p>
+        <h2 data-home-field="difference_heading" data-home-label="Introduction heading">What Makes Us Different</h2>
+        <p data-home-field="difference_text" data-home-label="Introduction text">At ScaleWise Education, we believe the best way to understand wildlife is to experience it. Our programs combine hands-on learning with responsible animal handling, natural history, and conservation education.</p>
       </div>
       <div class="grid grid-3">
         <div class="card">
-          <span class="test-card-number" aria-hidden="true">01 / DISCOVER</span>
-          <h3>Live, Hands-On Learning</h3>
-          <p>Whenever appropriate, participants get the opportunity to see and interact with live reptiles while learning about their behavior, biology, and natural history. We make sure every interaction puts the safety and well-being of both the animals and participants first.</p>
+          <span class="test-card-number" aria-hidden="true" data-home-field="card_1_label" data-home-label="First feature label">01 / DISCOVER</span>
+          <h3 data-home-field="card_1_heading" data-home-label="First feature heading">Live, Hands-On Learning</h3>
+          <p data-home-field="card_1_text" data-home-label="First feature text">Whenever appropriate, participants get the opportunity to see and interact with live reptiles while learning about their behavior, biology, and natural history. We make sure every interaction puts the safety and well-being of both the animals and participants first.</p>
         </div>
         <div class="card">
-          <span class="test-card-number" aria-hidden="true">02 / PROTECT</span>
-          <h3>Conservation Comes First</h3>
-          <p>Our programs go beyond simply teaching people about reptiles. We want participants to understand the important roles these animals play in their ecosystems and why protecting native wildlife and their habitats matters.</p>
+          <span class="test-card-number" aria-hidden="true" data-home-field="card_2_label" data-home-label="Second feature label">02 / PROTECT</span>
+          <h3 data-home-field="card_2_heading" data-home-label="Second feature heading">Conservation Comes First</h3>
+          <p data-home-field="card_2_text" data-home-label="Second feature text">Our programs go beyond simply teaching people about reptiles. We want participants to understand the important roles these animals play in their ecosystems and why protecting native wildlife and their habitats matters.</p>
         </div>
         <div class="card">
-          <span class="test-card-number" aria-hidden="true">03 / RESPECT</span>
-          <h3>Education With Safety in Mind</h3>
-          <p>Every program is designed with both people and animals in mind. We teach responsible handling, respectful wildlife interaction, and proper animal care while creating an engaging experience for children and adults alike.</p>
+          <span class="test-card-number" aria-hidden="true" data-home-field="card_3_label" data-home-label="Third feature label">03 / RESPECT</span>
+          <h3 data-home-field="card_3_heading" data-home-label="Third feature heading">Education With Safety in Mind</h3>
+          <p data-home-field="card_3_text" data-home-label="Third feature text">Every program is designed with both people and animals in mind. We teach responsible handling, respectful wildlife interaction, and proper animal care while creating an engaging experience for children and adults alike.</p>
         </div>
       </div>
     </div>
@@ -108,18 +109,18 @@
   <section class="section section-alt test-conservation">
     <div class="container test-conservation-layout">
       <div class="test-conservation-photo">
-        <img src="images/round-about/Animal%201/BallPython-image-1.png" alt="A yellow and white ball python resting in its habitat" loading="lazy">
-        <span>Small encounters. Lasting understanding.</span>
+        <img src="images/round-about/Animal%201/BallPython-image-1.png" alt="A yellow and white ball python resting in its habitat" loading="lazy" data-home-photo="conservation" data-home-label="Conservation photo">
+        <span data-home-field="conservation_caption" data-home-label="Conservation photo caption">Small encounters. Lasting understanding.</span>
       </div>
       <div class="test-conservation-copy">
       <div class="section-title">
-        <p class="test-eyebrow">Learn. Respect. Protect.</p>
-        <h2>A better future starts with understanding.</h2>
-        <p>Reptiles are an important part of our ecosystems, but they are often misunderstood or feared. Education can help change that. By teaching people to recognize, respect, and safely coexist with native wildlife, ScaleWise Education hopes to encourage better stewardship of the animals and habitats around us.</p>
-        <p>Conservation is not just about protecting animals. It is about protecting the ecosystems they are part of and helping future generations understand why those ecosystems matter.</p>
+        <p class="test-eyebrow" data-home-field="conservation_eyebrow" data-home-label="Conservation eyebrow">Learn. Respect. Protect.</p>
+        <h2 data-home-field="conservation_heading" data-home-label="Conservation heading">A better future starts with understanding.</h2>
+        <p data-home-field="conservation_text_1" data-home-label="Conservation text, first paragraph">Reptiles are an important part of our ecosystems, but they are often misunderstood or feared. Education can help change that. By teaching people to recognize, respect, and safely coexist with native wildlife, ScaleWise Education hopes to encourage better stewardship of the animals and habitats around us.</p>
+        <p data-home-field="conservation_text_2" data-home-label="Conservation text, second paragraph">Conservation is not just about protecting animals. It is about protecting the ecosystems they are part of and helping future generations understand why those ecosystems matter.</p>
       </div>
       <div>
-        <a href="conservation.html" class="btn btn-primary">Learn About Our Conservation Work</a>
+        <a href="conservation.html" class="btn btn-primary" data-home-field="conservation_button" data-home-label="Conservation button">Learn About Our Conservation Work</a>
       </div>
       </div>
     </div>
@@ -129,39 +130,39 @@
   <section class="section test-animal-section" id="test-animals">
     <div class="container">
       <div class="section-title">
-        <p class="test-eyebrow">The stars of the experience</p>
-        <h2>Meet our local species and reptile ambassadors!</h2>
-        <p>Meet some of the animals that help us bring conservation, biology, and responsible animal care to life.</p>
+        <p class="test-eyebrow" data-home-field="animals_eyebrow" data-home-label="Animals eyebrow">The stars of the experience</p>
+        <h2 data-home-field="animals_heading" data-home-label="Animals heading">Meet our local species and reptile ambassadors!</h2>
+        <p data-home-field="animals_text" data-home-label="Animals introduction">Meet some of the animals that help us bring conservation, biology, and responsible animal care to life.</p>
       </div>
 
       <div class="test-species-grid">
         <article class="test-species-card">
-          <h3>Gopher Snake</h3>
-          <p>A nonvenomous local snake that helps keep rodent populations in check.</p>
+          <h3 data-home-field="species_1_heading" data-home-label="First species heading">Gopher Snake</h3>
+          <p data-home-field="species_1_text" data-home-label="First species description">A nonvenomous local snake that helps keep rodent populations in check.</p>
         </article>
         <article class="test-species-card">
-          <h3>Ball Python</h3>
-          <p>A gentle reptile ambassador from West Africa, named for curling into a ball when it feels shy.</p>
+          <h3 data-home-field="species_2_heading" data-home-label="Second species heading">Ball Python</h3>
+          <p data-home-field="species_2_text" data-home-label="Second species description">A gentle reptile ambassador from West Africa, named for curling into a ball when it feels shy.</p>
         </article>
         <article class="test-species-card">
-          <h3>More Animals Coming Soon!</h3>
-          <p>Look forward to meeting more animals native to your area.</p>
+          <h3 data-home-field="species_3_heading" data-home-label="Third species heading">More Animals Coming Soon!</h3>
+          <p data-home-field="species_3_text" data-home-label="Third species description">Look forward to meeting more animals native to your area.</p>
         </article>
       </div>
 
       <div class="test-crew">
         <div class="section-title">
-          <p class="test-eyebrow">Say hello</p>
-          <h2>Meet our crew!</h2>
+          <p class="test-eyebrow" data-home-field="crew_eyebrow" data-home-label="Crew eyebrow">Say hello</p>
+          <h2 data-home-field="crew_heading" data-home-label="Crew heading">Meet our crew!</h2>
         </div>
         <div class="test-crew-grid">
           <article class="test-crew-card">
-            <img src="images/round-about/Animal%201/BallPython-image-1.png" alt="Ball python resting in its habitat" loading="lazy">
-            <h3>Charlie <span>the Ball Python</span></h3>
+            <img src="images/round-about/Animal%201/BallPython-image-1.png" alt="Ball python resting in its habitat" loading="lazy" data-home-photo="crew_1" data-home-label="First crew photo">
+            <h3><span data-home-field="crew_1_name" data-home-label="First crew name">Charlie</span> <span data-home-field="crew_1_description" data-home-label="First crew description">the Ball Python</span></h3>
           </article>
           <article class="test-crew-card">
-            <img src="images/round-about/Animal%202/Gopher-image-1.png" alt="Gopher snake resting in its habitat" loading="lazy">
-            <h3>Mystery <span>the Gopher Snake</span></h3>
+            <img src="images/round-about/Animal%202/Gopher-image-1.png" alt="Gopher snake resting in its habitat" loading="lazy" data-home-photo="crew_2" data-home-label="Second crew photo">
+            <h3><span data-home-field="crew_2_name" data-home-label="Second crew name">Mystery</span> <span data-home-field="crew_2_description" data-home-label="Second crew description">the Gopher Snake</span></h3>
           </article>
         </div>
       </div>
@@ -170,10 +171,10 @@
 
   <!-- Book a Program / Contact CTA -->
   <section class="cta-band">
-    <p class="test-eyebrow">Bring the wild to you</p>
-    <h2>Make your next gathering<br>a little more <em>extraordinary.</em></h2>
-    <p>Whether you're a school, library, community organization, youth group, or another organization looking for an educational experience, we'd love to hear from you. Tell us about your group, what you'd like to learn, and we'll help you find the right program.</p>
-    <a href="contact.html" class="btn btn-primary">Book a Program</a>
+    <p class="test-eyebrow" data-home-field="cta_eyebrow" data-home-label="Booking eyebrow">Bring the wild to you</p>
+    <h2><span data-home-field="cta_heading_1" data-home-label="Booking heading, first line">Make your next gathering</span><br><span data-home-field="cta_heading_2" data-home-label="Booking heading, second line">a little more</span> <em data-home-field="cta_heading_emphasis" data-home-label="Booking heading, emphasized word">extraordinary.</em></h2>
+    <p data-home-field="cta_text" data-home-label="Booking text">Whether you're a school, library, community organization, youth group, or another organization looking for an educational experience, we'd love to hear from you. Tell us about your group, what you'd like to learn, and we'll help you find the right program.</p>
+    <a href="contact.html" class="btn btn-primary" data-home-field="cta_button" data-home-label="Booking button">Book a Program</a>
   </section>
 
 </main>
@@ -209,6 +210,7 @@
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/homepage-content.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

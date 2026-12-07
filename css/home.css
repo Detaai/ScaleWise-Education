@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url('../images/round-about/Animal%202/Gopher-image-1.png') 85% 48% / cover no-repeat;
+  background: var(--home-hero-photo, url('../images/round-about/Animal%202/Gopher-image-1.png')) 85% 48% / cover no-repeat;
   opacity: 0.68;
 }
 

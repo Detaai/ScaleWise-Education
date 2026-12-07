@@ -82,7 +82,10 @@
 <body class="stub-page viper-page viper-intro-playing">
 
 <div class="viper-intro" id="viper-intro" aria-hidden="true">
-  <video id="viper-intro-media" src="Viper/video/logo-spin-transition.webm" muted playsinline preload="auto"></video>
+  <video id="viper-intro-media" muted playsinline preload="auto">
+    <source src="Viper/video/logo-spin-transition.webm" type="video/webm">
+    <source src="Viper/video/logo-spin-transition.mp4" type="video/mp4">
+  </video>
   <audio id="viper-intro-audio" src="Viper/video/Rattlesnake%20Tail%20Rattles%20Sound%20Effect%20-%20Sound%20Effect%20Database.mp3" preload="auto"></audio>
   <button type="button" class="viper-intro-enter" id="viper-intro-enter" hidden>Enter</button>
   <button type="button" class="viper-intro-skip" id="viper-intro-skip">Skip</button>

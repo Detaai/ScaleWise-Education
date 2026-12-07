@@ -309,10 +309,78 @@
 
 .test-crew-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--crew-columns, 2), minmax(0, 1fr));
   gap: 22px;
-  max-width: 850px;
+  max-width: calc(var(--crew-columns, 2) * 425px);
   margin: 0 auto;
+}
+
+.crew-carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  color: #536552;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.crew-carousel-controls[hidden] { display: none; }
+
+.crew-carousel-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.crew-carousel-controls button:hover,
+.crew-carousel-controls button:focus-visible {
+  color: #254c2c;
+  background: #254c2c0d;
+}
+
+.crew-carousel-controls button[hidden] { display: none; }
+
+.crew-carousel-controls button::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+}
+
+.crew-previous::before,
+.crew-next::before {
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.crew-previous::before { transform: rotate(-135deg); }
+
+.crew-pause::before {
+  width: 8px;
+  height: 10px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.crew-pause[data-paused="true"]::before {
+  width: 0;
+  border-left: 8px solid currentColor;
+  border-right: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
 }
 
 .test-crew-card {
@@ -379,6 +447,9 @@
 }
 
 @media (max-width: 800px) {
+  .test-crew-grid {
+    grid-template-columns: repeat(min(var(--crew-columns, 2), 2), minmax(0, 1fr));
+  }
   .test-home .hero {
     padding: 72px 0 95px;
     min-height: 600px;

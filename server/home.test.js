@@ -15,9 +15,13 @@ async function loadPage(animals, storage = new Map(), options = {}) {
   const events = {};
   const errors = [];
   const warnings = [];
+  let timer;
+  let delay;
+  let photoReads = 0;
+  if (options.extraPhotos) photos[0].scalewiseExtraPhotos = options.extraPhotos;
   const context = {
     document: {
-      querySelectorAll() { return photos; },
+      querySelectorAll() { return options.unifiedPhotos && photoReads++ > 0 ? options.unifiedPhotos : photos; },
       getElementById() { return null; },
     },
     window: {
@@ -32,18 +36,21 @@ async function loadPage(animals, storage = new Map(), options = {}) {
         },
       },
       addEventListener(name, handler) { events[name] = handler; },
+      scalewiseCrewRotationSeconds: options.rotationSeconds,
+      scalewiseCrewUnified: Boolean(options.unifiedPhotos),
+      matchMedia() { return { matches: !!options.reducedMotion }; },
     },
     fetch: async () => ({ ok: !options.fetchFailure, json: async () => ({ animals }) }),
     console: {
       error(...args) { errors.push(args); },
       warn(...args) { warnings.push(args); },
     },
-    setInterval() { assert.fail('Crew photos must not rotate on a timer'); },
+    setInterval(callback, ms) { timer = callback; delay = ms; },
     setTimeout() { assert.fail('Crew photos must not rotate on a timer'); },
   };
   vm.runInNewContext(script, context);
   await new Promise(resolve => setImmediate(resolve));
-  return { photos, events, errors, warnings };
+  return { photos, events, errors, warnings, timer, delay };
 }
 
 const animals = {
@@ -115,6 +122,54 @@ test('manifest failures are reported and keep the original photos', async () => 
       assert.equal(decodeURI(photo.src), animals['Animal ' + (index + 1)][0]);
     });
   }
+});
+
+test('configured timer rotates the same animal through its uploaded photos', async () => {
+  const uploaded = { url: 'https://example.com/new.png', alt: 'Uploaded photo' };
+  const single = Object.fromEntries(Object.entries(animals).map(([name, images]) => [name, images.slice(0, 1)]));
+  const page = await loadPage(single, new Map(), { rotationSeconds: 7, extraPhotos: [uploaded] });
+  assert.equal(page.delay, 7000);
+  assert.equal(page.photos[0].src, uploaded.url);
+  assert.equal(page.photos[0].alt, uploaded.alt);
+  page.timer();
+  assert.equal(decodeURI(page.photos[0].src), single['Animal 1'][0]);
+  page.timer();
+  assert.equal(page.photos[0].src, uploaded.url);
+});
+
+test('rotation reaches every photo before repeating', async () => {
+  const uploaded = { url: 'https://example.com/new.png', alt: 'Uploaded photo' };
+  const page = await loadPage(animals, new Map(), { rotationSeconds: 1, extraPhotos: [uploaded] });
+  const seen = new Set([page.photos[0].src]);
+  page.timer(); seen.add(page.photos[0].src);
+  page.timer(); seen.add(page.photos[0].src);
+  assert.equal(seen.size, 3);
+  assert.ok(seen.has(uploaded.url));
+});
+
+test('automatic rotation can be off and respects reduced motion', async () => {
+  const off = await loadPage(animals, new Map(), { rotationSeconds: 0 });
+  assert.equal(off.timer, undefined);
+  const reduced = await loadPage(animals, new Map(), { rotationSeconds: 3, reducedMotion: true });
+  const before = reduced.photos[0].src;
+  reduced.timer();
+  assert.equal(reduced.photos[0].src, before);
+});
+
+test('unified crew rotates only the current animal collection, not removed original cards', async () => {
+  const image = {
+    src: 'images/round-about/Animal 2/Gopher-image-1.png', alt: 'Edited animal',
+    scalewiseExtraPhotos: [{ url: 'https://example.com/upload.png', alt: 'Edited photo' }],
+    getAttribute(name) { return this[name]; },
+  };
+  const page = await loadPage(animals, new Map(), { unifiedPhotos: [image], rotationSeconds: 2 });
+  assert.equal(image.src, 'https://example.com/upload.png');
+  assert.equal(image.alt, 'Edited photo');
+  page.timer();
+  assert.equal(image.src, 'images/round-about/Animal 2/Gopher-image-1.png');
+  page.photos.forEach((photo, index) => {
+    assert.equal(decodeURI(photo.src), animals['Animal ' + (index + 1)][0]);
+  });
 });
 
 test('home crew cards match existing animal folders and manifest photos', () => {

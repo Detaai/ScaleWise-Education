@@ -19,9 +19,12 @@ async function load(content, preview = false, webPreview = false) {
   };
   const errors = [];
   const alerts = [];
-  const originalCrew = [{ hidden: false }, { hidden: false }];
+  const originalCrew = [{ hidden: false, querySelector: () => ({}) }, { hidden: false, querySelector: () => ({}) }];
   const additions = [];
-  const grid = { querySelectorAll: () => originalCrew, append: card => additions.push(card) };
+  const styles = {};
+  let cleared = false;
+  const grid = { style: { setProperty: (key, value) => { styles[key] = value; } }, querySelectorAll: () => originalCrew,
+    append: card => additions.push(card), replaceChildren: () => { cleared = true; } };
   const storage = new Map(webPreview && content ? [['scalewise-home-preview', JSON.stringify(content)]] : []);
   const window = {
     location: { href: 'https://example.com/', origin: 'https://example.com', search: webPreview ? '?admin-preview=1' : '' },
@@ -38,7 +41,7 @@ async function load(content, preview = false, webPreview = false) {
     fetch: async () => ({ ok: true, json: async () => preview ? content : [{ content }] }),
   });
   await window.scalewiseHomepageReady;
-  return { field, photo, errors, alerts, storage, originalCrew, additions };
+  return { field, photo, errors, alerts, storage, originalCrew, additions, styles, window, cleared };
 }
 
 test('published text and photos replace defaults without interpreting HTML', async () => {
@@ -100,7 +103,44 @@ test('invalid crew photo prevents all homepage changes', async () => {
     fields: { heading: 'New' }, photos: { photo: { url: null, alt: 'Photo' } },
     crew: { originals: [true, true], additions: [{ name: 'New', description: 'the snake', photo: { url: 'https://unexpected.example/x', alt: 'Snake' } }] },
   });
+
   assert.equal(page.field.textContent, 'Original');
   assert.equal(page.additions.length, 0);
   assert.equal(page.errors.length, 1);
+});
+
+test('published crew passes grid, timing and extra photos to the renderer', async () => {
+  const url = 'https://pjnvzwmvngbeoxrorucv.supabase.co/storage/v1/object/public/scalewise-homepage-public/photo.png';
+  const page = await load({
+    fields: { heading: 'New' }, photos: { photo: { url: null, alt: 'Photo' } },
+    crew: { originals: [true, true], layout: 'carousel', columns: 4, rotation_seconds: 12, carousel_seconds: 9,
+      original_photos: [[{ url, alt: 'Extra' }], []],
+      additions: [{ name: 'New', description: 'the snake', photo: { url, alt: 'Snake' }, extra_photos: [{ url, alt: 'More' }] }] },
+  });
+
+  assert.equal(page.styles['--crew-columns'], 4);
+  assert.equal(page.window.scalewiseCrewLayout, 'carousel');
+  assert.equal(page.window.scalewiseCrewColumns, 4);
+  assert.equal(page.window.scalewiseCrewCarouselSeconds, 9);
+  assert.equal(page.window.scalewiseCrewRotationSeconds, 12);
+  assert.equal(page.additions[0].children[0].scalewiseExtraPhotos[0].alt, 'More');
+  assert.deepEqual(page.errors, []);
+});
+
+test('unified crew replaces all original cards and supports removal, hiding, and local photos', async () => {
+  const base = { fields: { heading: 'New' }, photos: { photo: { url: null, alt: 'Photo' } } };
+  const animal = { name: 'Renamed', description: 'the gecko', visible: false,
+    photo: { url: 'images/round-about/Animal 1/photo.png', alt: 'Gecko' } };
+  const page = await load({ ...base, crew: { animals: [animal] } });
+  assert.equal(page.cleared, true);
+  assert.equal(page.additions.length, 1);
+  assert.equal(page.additions[0].hidden, true);
+  assert.equal(page.additions[0].children[1].textContent, 'Renamed the gecko');
+  assert.deepEqual(page.errors, []);
+  const empty = await load({ ...base, crew: { animals: [] } });
+  assert.equal(empty.cleared, true);
+  assert.equal(empty.additions.length, 0);
+  const invalid = await load({ ...base, crew: { animals: [{ ...animal, photo: { url: '../photo.png', alt: 'Bad' } }] } });
+  assert.equal(invalid.cleared, false);
+  assert.equal(invalid.errors.length, 1);
 });

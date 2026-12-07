@@ -32,8 +32,8 @@ p { line-height: 1.6; color: #c6ceb5; }
 .note { font-size: 13px; color: #e0c994; }
 .form-stack { display: grid; gap: 16px; }
 label { display: grid; gap: 6px; color: #e0c994; font-size: 12px; font-weight: bold; letter-spacing: .3px; }
-input, textarea, button { font: inherit; }
-input:not([type="checkbox"]), textarea { width: 100%; padding: 11px 12px; border: 1px solid #8a9b79; border-radius: 9px; color: #f5f0df; background: #07190e; }
+input, textarea, select, button { font: inherit; }
+input:not([type="checkbox"]), textarea, select { width: 100%; padding: 11px 12px; border: 1px solid #8a9b79; border-radius: 9px; color: #f5f0df; background: #07190e; }
 textarea { min-height: 60px; resize: vertical; line-height: 1.5; }
 input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #e0c994; outline-offset: 3px; }
 .button { display: inline-block; padding: 11px 18px; border: 1px solid #c9ac70; border-radius: 30px; background: #254c2c; color: #f8edcc; text-align: center; text-decoration: none; font-weight: bold; cursor: pointer; }
@@ -48,6 +48,9 @@ details.panel > p { margin-top: 15px; }
 .photo-card { display: grid; align-content: start; gap: 12px; padding: 16px; border: 1px solid #aeb89b55; border-radius: 16px; background: #081c10a6; }
 .photo-card h3, .photo-card p { margin: 0; }
 .photo-card .checkbox { display: flex; align-items: center; gap: 8px; }
+.crew-photo-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.crew-photo-item { display: grid; gap: 6px; width: 120px; }
+.crew-photo-item img { width: 100%; height: 85px; object-fit: cover; border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .storage-panel .actions { align-items: end; }
 .file-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #aeb89b55; }

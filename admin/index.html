@@ -32,6 +32,7 @@
           <div class="heading"><div><h1>What would you like to do?</h1></div></div>
           <div class="admin-choices">
             <a class="panel choice" href="#home-editor"><h2>Edit homepage</h2><p>Change text and photos on your homepage.</p><span>Open editor →</span></a>
+            <a class="panel choice" href="#crew-editor"><h2>Manage the crew</h2><p>Add animals and update your crew.</p><span>Open crew →</span></a>
             <a class="panel choice" href="#menu-settings"><h2>Show or hide pages</h2><p>Choose which pages appear in the menu.</p><span>Manage menu →</span></a>
             <a class="panel choice" href="#file-storage"><h2>Private files</h2><p>Upload and manage your private files.</p><span>Open files →</span></a>
           </div>
@@ -41,10 +42,38 @@
         <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Edit homepage</h1></div></div>
         <p>Make your changes, save a draft, then preview or publish it.</p>
         <form id="editor" class="form-stack">
+          <div id="crew-controls" class="panel" hidden>
+            <h2>Crew layout and photo rotation</h2>
+            <label>How to display the crew
+              <select id="crew-layout" aria-describedby="crew-layout-help">
+                <option value="grid">Grid</option>
+                <option value="carousel">Roundabout</option>
+              </select>
+            </label>
+            <p id="crew-layout-help" role="status">Roundabout requires at least 3 animals set to show.</p>
+            <p>The roundabout has previous, next, and pause buttons when more animals are available.</p>
+            <label>Change animals in the roundabout every (seconds; 0 turns automatic movement off)
+              <input id="crew-carousel-rotation" type="number" min="0" max="2147483" step="1" required>
+            </label>
+            <label>Animals shown side by side on larger screens
+              <select id="crew-columns">
+                <option value="1">1 column</option><option value="2">2 columns</option>
+                <option value="3">3 columns</option><option value="4">4 columns</option>
+              </select>
+            </label>
+            <label>Rotate each animal's photos every (seconds; 0 turns photo rotation off)
+              <input id="crew-rotation" type="number" min="0" max="2147483" step="1" required>
+            </label>
+            <p>Photos also change when visitors return to the page. Automatic rotation respects reduced-motion settings.</p>
+            <h2>Crew animals</h2>
+            <p>Edit, hide, or remove any animal. Add or remove photos using the same controls for every animal.</p>
+            <div id="crew-additions" class="photo-grid"></div>
+            <button id="crew-add" class="button" type="button">Add an animal</button>
+          </div>
           <div id="field-groups"></div>
           <details class="panel">
             <summary>Homepage photos</summary>
-            <p>Choose JPEG, PNG, or WebP images up to 10 MB. Custom crew photos replace their automatic photo rotation.</p>
+            <p>Choose JPEG, PNG, or WebP images up to 10 MB.</p>
             <div id="photo-fields" class="photo-grid"></div>
           </details>
           <div class="actions">
@@ -52,6 +81,7 @@
             <button class="button" id="preview" type="button">Preview saved draft</button>
             <button class="button" id="publish" type="button">Publish saved draft</button>
           </div>
+          <p>Preview and publish use the last saved draft. Save your changes first.</p>
         </form>
         </section>
         <section id="menu-settings" hidden>

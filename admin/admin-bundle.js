@@ -21310,6 +21310,31 @@ var init_dist4 = __esm({
 });
 
 // admin/home-model.mjs
+function isCrewPhotoPath(path) {
+  return typeof path === "string" && !path.includes("..") && /^images\/round-about\/[A-Za-z0-9 _-]+\/[A-Za-z0-9 _.-]+\.(png|jpe?g|webp)$/i.test(path);
+}
+function editableCrew(draft, source, manifest) {
+  const crew = draft.crew || { originals: [true, true], additions: [] };
+  if (crew.animals) return crew;
+  const animals = crew.originals.map((visible, index) => {
+    const key = "crew_" + (index + 1);
+    const photo = draft.photos[key];
+    const path = source.photos[key].path;
+    const folder = path.slice(0, path.lastIndexOf("/") + 1);
+    const paths = Object.values(manifest.animals).find((paths2) => paths2.some((path2) => path2.startsWith(folder)));
+    if (!photo.key && (!paths || !paths.length)) throw new Error("The original crew photos could not be found.");
+    const photos = photo.key ? [{ ...photo }] : paths.map((path2) => ({ path: path2, alt: photo.alt }));
+    return {
+      name: draft.fields[key + "_name"],
+      description: draft.fields[key + "_description"],
+      visible,
+      photo: photos[0],
+      extra_photos: photos.slice(1).concat((crew.original_photos || [[], []])[index])
+    };
+  }).concat(crew.additions.map((animal) => ({ ...animal, visible: true })));
+  const { originals, additions, original_photos, ...settings } = crew;
+  return { ...settings, animals };
+}
 function readHomepage(document2) {
   const fields = /* @__PURE__ */ Object.create(null);
   const photos = /* @__PURE__ */ Object.create(null);
@@ -21328,7 +21353,12 @@ function readHomepage(document2) {
     if (!/^[a-z][a-z0-9_]*$/.test(key) || !label || has(photos, key) || !background && element.tagName !== "IMG") {
       throw new Error("The homepage has an invalid or duplicate photo field.");
     }
-    photos[key] = { label, background, alt: background ? "Decorative background" : element.getAttribute("alt") };
+    photos[key] = {
+      label,
+      background,
+      alt: background ? "Decorative background" : element.getAttribute("alt"),
+      path: background ? null : decodeURI(element.getAttribute("src"))
+    };
   });
   if (!Object.keys(fields).length || !Object.keys(photos).length) {
     throw new Error("The homepage is missing its editing fields.");
@@ -21353,8 +21383,26 @@ function validateDraft(draft, source) {
   }
   for (const key of Object.keys(source.photos)) {
     const photo = draft.photos[key];
-    if (!has(draft.photos, key) || !photo || typeof photo.alt !== "string" || !photo.alt.trim() || photo.alt.length > 300 || photo.key !== null && (typeof photo.key !== "string" || !photoKey.test(photo.key))) {
+    if (!has(draft.photos, key) || !photo || typeof photo.alt !== "string" || !photo.alt.trim() || photo.alt.length > 300 || photo.path !== void 0 || photo.key !== null && (typeof photo.key !== "string" || !photoKey.test(photo.key))) {
       throw new Error("The saved homepage photo information is invalid.");
+    }
+  }
+  if (draft.crew !== void 0) {
+    const unified = draft.crew && has(draft.crew, "animals");
+    if (!draft.crew || (unified ? !Array.isArray(draft.crew.animals) : !Array.isArray(draft.crew.originals) || draft.crew.originals.length !== 2 || draft.crew.originals.some((value) => typeof value !== "boolean") || !Array.isArray(draft.crew.additions))) {
+      throw new Error("The saved crew information is invalid.");
+    }
+    if (draft.crew.layout !== void 0 && !["grid", "carousel"].includes(draft.crew.layout) || draft.crew.columns !== void 0 && (!Number.isInteger(draft.crew.columns) || draft.crew.columns < 1 || draft.crew.columns > 4) || draft.crew.carousel_seconds !== void 0 && (!Number.isInteger(draft.crew.carousel_seconds) || draft.crew.carousel_seconds < 0 || draft.crew.carousel_seconds > 2147483) || draft.crew.rotation_seconds !== void 0 && (!Number.isInteger(draft.crew.rotation_seconds) || draft.crew.rotation_seconds < 0 || draft.crew.rotation_seconds > 2147483)) {
+      throw new Error("The saved crew layout or rotation timing is invalid.");
+    }
+    const validExtraPhotos = (photos) => Array.isArray(photos) && photos.every((photo) => photo && typeof photo.alt === "string" && photo.alt.trim() && photo.alt.length <= 300 && (typeof photo.key === "string" && photoKey.test(photo.key) && photo.path === void 0 || unified && isCrewPhotoPath(photo.path) && photo.key === void 0));
+    if (draft.crew.original_photos !== void 0 && (!Array.isArray(draft.crew.original_photos) || draft.crew.original_photos.length !== 2 || !draft.crew.original_photos.every(validExtraPhotos))) {
+      throw new Error("The saved crew photos are invalid.");
+    }
+    for (const animal of unified ? draft.crew.animals : draft.crew.additions) {
+      if (!animal || typeof animal.name !== "string" || !animal.name.trim() || animal.name.length > 200 || typeof animal.description !== "string" || !animal.description.trim() || animal.description.length > 300 || unified && typeof animal.visible !== "boolean" || !validExtraPhotos([animal.photo]) || animal.extra_photos !== void 0 && !validExtraPhotos(animal.extra_photos)) {
+        throw new Error("Each crew animal needs a name, short label, and valid photo.");
+      }
     }
   }
   return draft;
@@ -21491,6 +21539,8 @@ var require_app = __commonJS({
     var files = createRecordsStorage(client);
     var adminHome = document.getElementById("admin-home");
     var homeEditor = document.getElementById("home-editor");
+    var crewControls = document.getElementById("crew-controls");
+    var crewAdditions = document.getElementById("crew-additions");
     var menuPanel = document.getElementById("menu-settings");
     var menuForm = document.getElementById("menu-form");
     var menuPages = document.getElementById("menu-pages");
@@ -21502,7 +21552,9 @@ var require_app = __commonJS({
     var fileStatus = document.getElementById("file-status");
     var source;
     var draft;
+    var crewManifest;
     var saved = false;
+    var dirty = false;
     var menuLoaded = false;
     var menuOptions = [
       ["index.html", "Home"],
@@ -21520,6 +21572,10 @@ var require_app = __commonJS({
     function message(text, isError = false) {
       status.textContent = text;
       status.classList.toggle("error", isError);
+    }
+    function markDirty() {
+      if (!dirty) message("You have unsaved changes. Save the draft before previewing or publishing.");
+      dirty = true;
     }
     function fail(error) {
       console.error("Website admin:", error);
@@ -21558,9 +21614,17 @@ var require_app = __commonJS({
       const photoFields = document.getElementById("photo-fields");
       groups.replaceChildren();
       photoFields.replaceChildren();
+      const crew = editableCrew(draft, source, crewManifest);
+      document.getElementById("crew-layout").value = crew.layout || "grid";
+      document.getElementById("crew-columns").value = String(crew.columns === void 0 ? 2 : crew.columns);
+      document.getElementById("crew-rotation").value = String(crew.rotation_seconds === void 0 ? 0 : crew.rotation_seconds);
+      document.getElementById("crew-carousel-rotation").value = String(crew.carousel_seconds === void 0 ? 5 : crew.carousel_seconds);
+      crewAdditions.replaceChildren();
+      crew.animals.forEach(addCrewCard);
       const sections = /* @__PURE__ */ new Map();
       Object.entries(source.fields).forEach(([key, field]) => {
         const group = groupLabel(key);
+        if (/^crew_[12]_(name|description)$/.test(key)) return;
         if (!sections.has(group)) {
           const details = element("details", void 0, "panel");
           details.append(element("summary", group));
@@ -21580,6 +21644,7 @@ var require_app = __commonJS({
         sections.get(group).append(label);
       });
       Object.entries(source.photos).forEach(([key, photo]) => {
+        if (/^crew_[12]$/.test(key)) return;
         const card = element("div", void 0, "photo-card");
         card.append(element("h3", photo.label));
         card.append(element("p", draft.photos[key].key ? "Custom photo in saved draft." : "Using the original website photo."));
@@ -21613,8 +21678,137 @@ var require_app = __commonJS({
         }
         photoFields.append(card);
       });
+      updateCrewLayoutAvailability();
       busy(false);
     }
+    function updateCrewLayoutAvailability() {
+      const count = crewAdditions.querySelectorAll(".crew-visible:checked").length;
+      const layout = document.getElementById("crew-layout");
+      const locked = count <= 2;
+      layout.querySelector('[value="carousel"]').disabled = locked;
+      if (locked) layout.value = "grid";
+      document.getElementById("crew-layout-help").textContent = locked ? "Roundabout is locked. At least 3 animals must be set to show." : "Roundabout is available. At least 3 animals are set to show.";
+    }
+    function addCrewPhotos(card, photos) {
+      const list = element("div", void 0, "crew-photo-list");
+      for (const photo of photos) {
+        const item = element("div", void 0, "crew-photo-item");
+        item.crewPhoto = photo;
+        const image = element("img");
+        image.alt = photo.alt;
+        const altLabel = element("label", "Photo description");
+        const alt = element("input");
+        alt.value = photo.alt;
+        alt.required = true;
+        alt.maxLength = 300;
+        alt.className = "crew-photo-alt";
+        altLabel.append(alt);
+        const remove2 = element("button", "Remove photo", "button quiet");
+        remove2.type = "button";
+        remove2.addEventListener("click", () => {
+          item.remove();
+          card.updateWarning(false);
+          markDirty();
+        });
+        item.append(image, altLabel, remove2);
+        list.append(item);
+        if (photo.path) image.src = new URL("../" + photo.path, window.location.href).href;
+        else previewPhoto(photo).then((photo2) => {
+          image.src = photo2.url;
+        }).catch(fail);
+      }
+      const label = element("label", "Add photos");
+      const upload = element("input");
+      upload.type = "file";
+      upload.multiple = true;
+      upload.className = "crew-extra-upload";
+      upload.accept = "image/jpeg,image/png,image/webp";
+      label.append(upload);
+      card.append(list, label);
+    }
+    function addCrewCard(animal = null) {
+      const card = element("div", void 0, "photo-card");
+      const nameLabel = element("label", "Name");
+      const name = element("input");
+      name.className = "crew-name";
+      name.maxLength = 200;
+      name.required = true;
+      name.value = animal ? animal.name : "";
+      nameLabel.append(name);
+      const descriptionLabel = element("label", "Short label (for example, the Ball Python)");
+      const description = element("input");
+      description.className = "crew-description";
+      description.maxLength = 300;
+      description.required = true;
+      description.value = animal ? animal.description : "";
+      descriptionLabel.append(description);
+      const visibleLabel = element("label", void 0, "checkbox");
+      const visible = element("input");
+      visible.type = "checkbox";
+      visible.className = "crew-visible";
+      visible.checked = animal ? animal.visible : true;
+      visible.addEventListener("change", updateCrewLayoutAvailability);
+      visibleLabel.append(visible, document.createTextNode("Show on website"));
+      const altLabel = element("label", "Description for new photos (alt text)");
+      const alt = element("input");
+      alt.className = "crew-alt";
+      alt.maxLength = 300;
+      alt.value = animal ? animal.photo.alt : "";
+      altLabel.append(alt);
+      const remove2 = element("button", "Remove animal", "button quiet");
+      remove2.type = "button";
+      remove2.addEventListener("click", () => {
+        card.remove();
+        updateCrewLayoutAvailability();
+        markDirty();
+      });
+      const warning = element("p", "", "error");
+      warning.setAttribute("role", "status");
+      warning.setAttribute("aria-live", "polite");
+      warning.hidden = true;
+      card.append(nameLabel, descriptionLabel, visibleLabel, warning);
+      function updateWarning(show) {
+        const missing = [];
+        const upload = card.querySelector(".crew-extra-upload");
+        const hasPhotos = Boolean(card.querySelector(".crew-photo-item"));
+        upload.required = !hasPhotos;
+        alt.required = upload.files.length > 0;
+        if (!alt.required) alt.setCustomValidity("");
+        const fields = [[name, "name"], [description, "short label"]];
+        if (alt.required) fields.push([alt, "photo description"]);
+        for (const [input, label] of fields) {
+          input.setCustomValidity(input.value && !input.value.trim() ? "Please enter a value that is not just spaces." : "");
+          if (!input.value.trim()) missing.push(label);
+        }
+        if (!hasPhotos && !upload.files.length) missing.push("photo");
+        for (const input of card.querySelectorAll(".crew-photo-alt")) {
+          input.setCustomValidity(!input.value.trim() ? "Please describe this photo." : "");
+          if (!input.value.trim()) missing.push("photo description");
+        }
+        if (show) card.dataset.showWarning = "true";
+        warning.textContent = missing.length ? "Missing: " + missing.join(", ") + "." : "";
+        warning.hidden = !card.dataset.showWarning || !missing.length;
+        return missing.length === 0;
+      }
+      card.updateWarning = updateWarning;
+      card.addEventListener("input", () => updateWarning(false));
+      card.addEventListener("change", () => updateWarning(false));
+      addCrewPhotos(card, animal ? [animal.photo].concat(animal.extra_photos || []) : []);
+      card.append(altLabel, remove2);
+      crewAdditions.append(card);
+      updateWarning(false);
+    }
+    document.getElementById("crew-add").addEventListener("click", () => {
+      addCrewCard();
+      updateCrewLayoutAvailability();
+      markDirty();
+    });
+    editor.addEventListener("input", markDirty);
+    editor.addEventListener("change", markDirty);
+    function showCrewWarnings() {
+      return Array.from(crewAdditions.children).map((card) => card.updateWarning(true)).every(Boolean);
+    }
+    document.getElementById("save").addEventListener("click", showCrewWarnings);
     async function getDraft() {
       const { data, error } = await client.from("scalewise_homepage_draft").select("content").eq("id", 1).maybeSingle();
       if (error) throw error;
@@ -21631,9 +21825,14 @@ var require_app = __commonJS({
       const response = await fetch("../index.html", { cache: "no-store" });
       if (!response.ok) throw new Error("Could not load the homepage editing fields.");
       source = readHomepage(new DOMParser().parseFromString(await response.text(), "text/html"));
+      const manifestResponse = await fetch("../images/round-about/manifest.json", { cache: "no-store" });
+      if (!manifestResponse.ok) throw new Error("Could not load the crew photos.");
+      crewManifest = await manifestResponse.json();
+      if (!crewManifest || !crewManifest.animals || typeof crewManifest.animals !== "object") throw new Error("The crew photo manifest is invalid.");
       const existing = await getDraft();
       draft = existing || initialDraft(source);
       saved = Boolean(existing);
+      dirty = false;
       renderEditor();
       login.hidden = true;
       workspace.hidden = false;
@@ -21665,6 +21864,7 @@ var require_app = __commonJS({
         draft = void 0;
         source = void 0;
         saved = false;
+        dirty = false;
         menuLoaded = false;
         menuPages.replaceChildren();
         menuStatus.textContent = "";
@@ -21728,8 +21928,9 @@ var require_app = __commonJS({
     }
     function showSection() {
       const section = location.hash;
-      adminHome.hidden = ["#home-editor", "#menu-settings", "#file-storage"].includes(section);
-      homeEditor.hidden = section !== "#home-editor";
+      adminHome.hidden = ["#home-editor", "#crew-editor", "#menu-settings", "#file-storage"].includes(section);
+      homeEditor.hidden = section !== "#home-editor" && section !== "#crew-editor";
+      crewControls.hidden = homeEditor.hidden;
       menuPanel.hidden = section !== "#menu-settings";
       storagePanel.hidden = section !== "#file-storage";
       if (!workspace.hidden && !menuPanel.hidden && !menuLoaded) loadMenu();
@@ -21868,6 +22069,7 @@ var require_app = __commonJS({
       }
     }
     editor.addEventListener("invalid", (event) => {
+      showCrewWarnings();
       const section = event.target.closest("details");
       if (section) section.open = true;
     }, true);
@@ -21879,24 +22081,61 @@ var require_app = __commonJS({
         const form = new FormData(editor);
         const updated = { fields: {}, photos: {} };
         const uploads = [];
-        for (const key of Object.keys(source.fields)) updated.fields[key] = form.get("field_" + key);
+        for (const key of Object.keys(source.fields)) {
+          updated.fields[key] = /^crew_[12]_(name|description)$/.test(key) ? draft.fields[key] : form.get("field_" + key);
+        }
         for (const key of Object.keys(source.photos)) {
+          if (/^crew_[12]$/.test(key)) {
+            updated.photos[key] = { ...draft.photos[key] };
+            continue;
+          }
           const reset = form.has("reset_" + key);
           const file = form.get("photo_" + key);
           if (reset && file && file.name) throw new Error("Choose either a replacement or the original photo, not both.");
           updated.photos[key] = { key: reset ? null : draft.photos[key].key, alt: form.get("alt_" + key) };
           if (file && file.name) uploads.push({ key, file, info: await inspectPhoto(file) });
         }
+        updated.crew = {
+          layout: document.getElementById("crew-layout").value,
+          columns: Number(document.getElementById("crew-columns").value),
+          rotation_seconds: Number(document.getElementById("crew-rotation").value),
+          carousel_seconds: Number(document.getElementById("crew-carousel-rotation").value),
+          animals: []
+        };
+        async function collectExtraPhotos(card, alt) {
+          const extra = Array.from(card.querySelector(".crew-photo-list").children, (item) => ({
+            ...item.crewPhoto,
+            alt: item.querySelector(".crew-photo-alt").value
+          }));
+          for (const file of card.querySelector(".crew-extra-upload").files) {
+            const info = await inspectPhoto(file);
+            extra.push({ key: info.key, alt });
+            uploads.push({ extra: true, file, info });
+          }
+          return extra;
+        }
+        for (const card of crewAdditions.children) {
+          const photos = await collectExtraPhotos(card, card.querySelector(".crew-alt").value);
+          const animal = {
+            name: card.querySelector(".crew-name").value,
+            description: card.querySelector(".crew-description").value,
+            visible: card.querySelector(".crew-visible").checked,
+            photo: photos[0],
+            extra_photos: photos.slice(1)
+          };
+          updated.crew.animals.push(animal);
+        }
         validateDraft(updated, source);
         for (const upload of uploads) {
           const { error } = await client.storage.from("scalewise-homepage-drafts").upload(upload.info.key, upload.file, { contentType: upload.info.mime });
           if (error) throw error;
-          updated.photos[upload.key].key = upload.info.key;
+          if (!upload.animal && !upload.extra) updated.photos[upload.key].key = upload.info.key;
         }
         const result = await client.from("scalewise_homepage_draft").upsert({ id: 1, content: updated }, { onConflict: "id" });
         if (result.error) throw result.error;
         draft = updated;
         saved = true;
+        dirty = false;
         renderEditor();
         message("Draft saved privately. It is not live yet.");
       } catch (error) {
@@ -21910,7 +22149,46 @@ var require_app = __commonJS({
       if (!current) throw new Error("Save a draft before previewing or publishing.");
       return current;
     }
+    async function previewPhoto(photo) {
+      if (photo.path) return { url: photo.path, alt: photo.alt };
+      const result = await client.storage.from("scalewise-homepage-drafts").createSignedUrl(photo.key, 300);
+      if (result.error) throw result.error;
+      return { url: result.data.signedUrl, alt: photo.alt };
+    }
+    async function publishPhoto(photo) {
+      if (photo.path) return { url: photo.path, alt: photo.alt };
+      const download = await client.storage.from("scalewise-homepage-drafts").download(photo.key);
+      if (download.error) throw download.error;
+      const mime = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" }[photo.key.split(".").pop()];
+      const upload = await client.storage.from("scalewise-homepage-public").upload(photo.key, download.data, { contentType: mime, upsert: true });
+      if (upload.error) throw upload.error;
+      return { url: client.storage.from("scalewise-homepage-public").getPublicUrl(photo.key).data.publicUrl, alt: photo.alt };
+    }
+    async function convertCrew(current, convertPhoto) {
+      const crew = editableCrew(current, source, crewManifest);
+      return {
+        layout: crew.layout || "grid",
+        columns: crew.columns === void 0 ? 2 : crew.columns,
+        rotation_seconds: crew.rotation_seconds === void 0 ? 0 : crew.rotation_seconds,
+        carousel_seconds: crew.carousel_seconds === void 0 ? 5 : crew.carousel_seconds,
+        animals: await Promise.all(crew.animals.map(async (animal) => ({
+          name: animal.name,
+          description: animal.description,
+          visible: animal.visible,
+          photo: await convertPhoto(animal.photo),
+          extra_photos: await Promise.all((animal.extra_photos || []).map(convertPhoto))
+        })))
+      };
+    }
     preview.addEventListener("click", async () => {
+      if (!showCrewWarnings()) {
+        message("Complete the missing animal details and save the draft before previewing.", true);
+        return;
+      }
+      if (dirty) {
+        message("You have unsaved changes. Save the draft before previewing.", true);
+        return;
+      }
       const popup = window.open("about:blank", "_blank");
       if (!popup) {
         message("Allow pop-ups to open the preview.", true);
@@ -21922,14 +22200,9 @@ var require_app = __commonJS({
         const current = await savedDraft();
         const content = { fields: current.fields, photos: {} };
         for (const [key, photo] of Object.entries(current.photos)) {
-          let url = null;
-          if (photo.key) {
-            const result = await client.storage.from("scalewise-homepage-drafts").createSignedUrl(photo.key, 300);
-            if (result.error) throw result.error;
-            url = result.data.signedUrl;
-          }
-          content.photos[key] = { url, alt: photo.alt };
+          content.photos[key] = photo.key ? await previewPhoto(photo) : { url: null, alt: photo.alt };
         }
+        content.crew = await convertCrew(current, previewPhoto);
         popup.sessionStorage.clear();
         popup.sessionStorage.setItem("scalewise-home-preview", JSON.stringify(content));
         popup.opener = null;
@@ -21943,6 +22216,14 @@ var require_app = __commonJS({
       }
     });
     publish.addEventListener("click", async () => {
+      if (!showCrewWarnings()) {
+        message("Complete the missing animal details and save the draft before publishing.", true);
+        return;
+      }
+      if (dirty) {
+        message("You have unsaved changes. Save the draft before publishing.", true);
+        return;
+      }
       if (!window.confirm("Publish the last saved homepage draft for everyone to see?")) return;
       busy(true);
       message("Publishing saved draft\u2026");
@@ -21950,17 +22231,9 @@ var require_app = __commonJS({
         const current = await savedDraft();
         const content = { fields: current.fields, photos: {} };
         for (const [key, photo] of Object.entries(current.photos)) {
-          let url = null;
-          if (photo.key) {
-            const download = await client.storage.from("scalewise-homepage-drafts").download(photo.key);
-            if (download.error) throw download.error;
-            const mime = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" }[photo.key.split(".").pop()];
-            const upload = await client.storage.from("scalewise-homepage-public").upload(photo.key, download.data, { contentType: mime, upsert: true });
-            if (upload.error) throw upload.error;
-            url = client.storage.from("scalewise-homepage-public").getPublicUrl(photo.key).data.publicUrl;
-          }
-          content.photos[key] = { url, alt: photo.alt };
+          content.photos[key] = photo.key ? await publishPhoto(photo) : { url: null, alt: photo.alt };
         }
+        content.crew = await convertCrew(current, publishPhoto);
         const result = await client.from("scalewise_homepage_published").upsert({ id: 1, content }, { onConflict: "id" });
         if (result.error) throw result.error;
         message("The saved homepage draft is published.");

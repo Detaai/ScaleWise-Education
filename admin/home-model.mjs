@@ -1,6 +1,31 @@
 const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const photoKey = /^[0-9a-f]{40}\.(jpg|png|webp)$/;
 
+export function isCrewPhotoPath(path) {
+  return typeof path === 'string' && !path.includes('..') &&
+    /^images\/round-about\/[A-Za-z0-9 _-]+\/[A-Za-z0-9 _.-]+\.(png|jpe?g|webp)$/i.test(path);
+}
+
+export function editableCrew(draft, source, manifest) {
+  const crew = draft.crew || { originals: [true, true], additions: [] };
+  if (crew.animals) return crew;
+  const animals = crew.originals.map((visible, index) => {
+    const key = 'crew_' + (index + 1);
+    const photo = draft.photos[key];
+    const path = source.photos[key].path;
+    const folder = path.slice(0, path.lastIndexOf('/') + 1);
+    const paths = Object.values(manifest.animals).find(paths => paths.some(path => path.startsWith(folder)));
+    if (!photo.key && (!paths || !paths.length)) throw new Error('The original crew photos could not be found.');
+    const photos = photo.key ? [{ ...photo }] : paths.map(path => ({ path, alt: photo.alt }));
+    return {
+      name: draft.fields[key + '_name'], description: draft.fields[key + '_description'], visible,
+      photo: photos[0], extra_photos: photos.slice(1).concat((crew.original_photos || [[], []])[index]),
+    };
+  }).concat(crew.additions.map(animal => ({ ...animal, visible: true })));
+  const { originals, additions, original_photos, ...settings } = crew;
+  return { ...settings, animals };
+}
+
 export function readHomepage(document) {
   const fields = Object.create(null);
   const photos = Object.create(null);
@@ -20,7 +45,8 @@ export function readHomepage(document) {
         (!background && element.tagName !== 'IMG')) {
       throw new Error('The homepage has an invalid or duplicate photo field.');
     }
-    photos[key] = { label, background, alt: background ? 'Decorative background' : element.getAttribute('alt') };
+    photos[key] = { label, background, alt: background ? 'Decorative background' : element.getAttribute('alt'),
+      path: background ? null : decodeURI(element.getAttribute('src')) };
   });
   if (!Object.keys(fields).length || !Object.keys(photos).length) {
     throw new Error('The homepage is missing its editing fields.');
@@ -51,8 +77,41 @@ export function validateDraft(draft, source) {
     const photo = draft.photos[key];
     if (!has(draft.photos, key) || !photo || typeof photo.alt !== 'string' ||
         !photo.alt.trim() || photo.alt.length > 300 ||
+        photo.path !== undefined ||
         (photo.key !== null && (typeof photo.key !== 'string' || !photoKey.test(photo.key)))) {
       throw new Error('The saved homepage photo information is invalid.');
+    }
+  }
+  if (draft.crew !== undefined) {
+    const unified = draft.crew && has(draft.crew, 'animals');
+    if (!draft.crew || (unified ? !Array.isArray(draft.crew.animals) :
+        (!Array.isArray(draft.crew.originals) || draft.crew.originals.length !== 2 ||
+        draft.crew.originals.some(value => typeof value !== 'boolean') ||
+        !Array.isArray(draft.crew.additions)))) {
+      throw new Error('The saved crew information is invalid.');
+    }
+    if ((draft.crew.layout !== undefined && !['grid', 'carousel'].includes(draft.crew.layout)) ||
+        (draft.crew.columns !== undefined && (!Number.isInteger(draft.crew.columns) || draft.crew.columns < 1 || draft.crew.columns > 4)) ||
+        (draft.crew.carousel_seconds !== undefined && (!Number.isInteger(draft.crew.carousel_seconds) || draft.crew.carousel_seconds < 0 || draft.crew.carousel_seconds > 2147483)) ||
+        (draft.crew.rotation_seconds !== undefined && (!Number.isInteger(draft.crew.rotation_seconds) || draft.crew.rotation_seconds < 0 || draft.crew.rotation_seconds > 2147483))) {
+      throw new Error('The saved crew layout or rotation timing is invalid.');
+    }
+    const validExtraPhotos = photos => Array.isArray(photos) && photos.every(photo =>
+      photo && typeof photo.alt === 'string' && photo.alt.trim() && photo.alt.length <= 300 &&
+      ((typeof photo.key === 'string' && photoKey.test(photo.key) && photo.path === undefined) ||
+        (unified && isCrewPhotoPath(photo.path) && photo.key === undefined)));
+    if (draft.crew.original_photos !== undefined &&
+        (!Array.isArray(draft.crew.original_photos) || draft.crew.original_photos.length !== 2 ||
+         !draft.crew.original_photos.every(validExtraPhotos))) {
+      throw new Error('The saved crew photos are invalid.');
+    }
+    for (const animal of unified ? draft.crew.animals : draft.crew.additions) {
+      if (!animal || typeof animal.name !== 'string' || !animal.name.trim() || animal.name.length > 200 ||
+          typeof animal.description !== 'string' || !animal.description.trim() || animal.description.length > 300 ||
+          (unified && typeof animal.visible !== 'boolean') || !validExtraPhotos([animal.photo]) ||
+          (animal.extra_photos !== undefined && !validExtraPhotos(animal.extra_photos))) {
+        throw new Error('Each crew animal needs a name, short label, and valid photo.');
+      }
     }
   }
   return draft;

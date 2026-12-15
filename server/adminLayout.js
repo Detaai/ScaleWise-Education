@@ -1,4 +1,6 @@
 // Minimal shared chrome for the /admin CMS UI.
+const db = require('./db');
+
 function escapeHtml(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;')
@@ -8,6 +10,15 @@ function escapeHtml(str) {
 }
 
 function adminLayout({ title, body, flash }) {
+  const pages = db.prepare('SELECT id, slug, title, nav_label FROM pages ORDER BY nav_order ASC, title ASC').all();
+  const pageTabs = pages.map(page => {
+    const href = page.slug === 'adoption'
+      ? '/admin/adoptions'
+      : `/admin/pages/${page.id}`;
+    const label = page.nav_label || page.title;
+    return `<a class="page-tab" href="${href}">${escapeHtml(label)}</a>`;
+  }).join('');
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,15 +53,19 @@ function adminLayout({ title, body, flash }) {
   .section-block { border:1px dashed #bbb; border-radius:8px; padding:16px; margin-bottom:16px; }
   .section-block h3 { margin-top:0; }
   .pill { display:inline-block; background:#eef2ea; color:#2f5d3a; border-radius:12px; padding:2px 10px; font-size:0.75rem; font-weight:600; text-transform:uppercase; }
+  .page-tabs { background:#eef2ea; border-bottom:1px solid #d7dfd1; padding:8px 20px; display:flex; gap:6px; overflow-x:auto; }
+  .page-tab { color:#2f5d3a; background:#fff; border:1px solid #ccd7c5; border-radius:999px; padding:6px 10px; text-decoration:none; font-size:0.82rem; white-space:nowrap; }
+  .page-tab:hover { background:#dfe9da; }
 </style>
 </head>
 <body>
 <header class="admin-bar">
-  <div><a href="/admin">ScaleWise Admin</a><a href="/admin/adoptions">Adoptions</a><a href="/admin/powerpoints">PowerPoints</a><a href="/" target="_blank">View Site &#8599;</a></div>
+  <div><a href="/admin">Dashboard</a><a href="/admin/powerpoints">PowerPoints</a><a href="/" target="_blank">View Site &#8599;</a></div>
   <div><a href="/admin/account">Account</a>
     <form method="post" action="/admin/logout" style="display:inline"><button class="btn small secondary" type="submit">Log out</button></form>
   </div>
 </header>
+<nav class="page-tabs" aria-label="Website pages">${pageTabs}</nav>
 <main class="admin-main">
   ${flash ? `<div class="flash">${escapeHtml(flash)}</div>` : ''}
   ${body}

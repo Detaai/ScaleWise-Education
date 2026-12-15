@@ -58,12 +58,20 @@ details.panel > p { margin-top: 15px; }
 .file-row small { display: block; color: #c6ceb5; margin-top: 4px; }
 #file-status.error, #menu-status.error { color: #ffb8a9; }
 #status { min-height: 1.6em; margin: 20px 0 0; color: #e0c994; }
+#status:not(:empty) { position: sticky; bottom: 14px; padding: 10px 16px; border: 1px solid #aeb89b66; border-radius: 16px; background: #0b1c12; box-shadow: 0 6px 18px #0008; }
 #status.error, .error { color: #ffb8a9; }
 footer { padding: 16px 24px 24px; color: #b6bc9d; font-size: 10px; letter-spacing: 1px; }
 footer span { color: #c9ac70; }
-.page-tabs { display:flex; gap:8px; overflow-x:auto; padding:10px 24px 0; }
-.page-tab { flex:none; padding:8px 12px; border:1px solid #aeb89b66; border-radius:999px; color:#f0e2bd; background:#102a1b; text-decoration:none; font-size:13px; font-weight:bold; }
-.page-tab:hover, .page-tab.active { background:#c9ac70; color:#132516; }
+.page-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 32px 0; }
+.page-tab { padding: 8px 14px; border: 1px solid #aeb89b66; border-radius: 30px; color: #f0e2bd; background: #0c2517; text-decoration: none; font-size: 13px; font-weight: bold; }
+.page-tab:hover { border-color: #e0c994; }
+.page-tab.active { color: #132516; border-color: #c9ac70; background: linear-gradient(#f2dfa9, #b89556); }
+#page-fields { display: grid; gap: 16px; }
+#page-fields textarea { min-height: 44px; }
+#page-fields .field-note { margin: 0; font-size: 12px; color: #c6ceb5; font-weight: normal; letter-spacing: 0; }
+#page-fields label.changed { color: #f2dfa9; }
+#page-fields label.changed textarea { border-color: #e0c994; }
+@media (max-width: 600px) { .page-tabs { padding: 14px 10px 0; } }
 [hidden] { display: none !important; }
 @media (max-width: 600px) {
   body { padding: 10px; }

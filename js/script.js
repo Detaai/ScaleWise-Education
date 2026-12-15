@@ -1,5 +1,9 @@
 // ScaleWise Education — Shared Script
 
+var scalewiseScriptBase = document.currentScript && document.currentScript.src
+  ? document.currentScript.src.replace(/[^\/]*$/, '')
+  : 'js/';
+
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
@@ -130,7 +134,6 @@ document.addEventListener('DOMContentLoaded', function () {
   wireWeb3Form('adoption-form', 'adoption-confirmation', 'adoption-error');
 
   var pageMap = {
-    'index.html': 'home',
     'about.html': 'about',
     'programs.html': 'programs',
     'species.html': 'species',
@@ -147,8 +150,37 @@ document.addEventListener('DOMContentLoaded', function () {
   var pageName = window.location.pathname.split('/').pop() || 'index.html';
   var pageSlug = pageMap[pageName];
   var main = document.querySelector('main');
+  var previewingPage = /(?:^|[?&])admin-preview=page(?:&|$)/.test(window.location.search || '');
 
-  if (pageSlug && main) {
+  // Text edits made in the admin are applied on top of the page's original text.
+  function loadPageModel() {
+    if (window.ScaleWisePageModel) return Promise.resolve(window.ScaleWisePageModel);
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = scalewiseScriptBase + 'page-model.js';
+      script.onload = function () { resolve(window.ScaleWisePageModel); };
+      script.onerror = function () { reject(new Error('Could not load the page editor model.')); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function applyPageEdits(content) {
+    return loadPageModel().then(function (model) { return model.apply(main, content); });
+  }
+
+  if (pageSlug && main && previewingPage) {
+    var raw = window.sessionStorage.getItem('scalewise-page-preview');
+    window.sessionStorage.removeItem('scalewise-page-preview');
+    applyPageEdits(raw).then(function () {
+      var banner = document.createElement('div');
+      banner.setAttribute('role', 'status');
+      banner.textContent = 'PRIVATE PREVIEW — SAVED DRAFT';
+      banner.style.cssText = 'background:#173d26;color:white;padding:12px;text-align:center;font-weight:bold';
+      document.body.prepend(banner);
+    }).catch(function (error) {
+      console.error('Could not show the page preview:', error);
+    });
+  } else if (pageSlug && main) {
     fetch('https://pjnvzwmvngbeoxrorucv.supabase.co/rest/v1/scalewise_page_published?slug=eq.' +
       encodeURIComponent(pageSlug) + '&select=content', {
       cache: 'no-store',
@@ -158,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return response.json();
     }).then(function (rows) {
       if (Array.isArray(rows) && rows.length === 1 && typeof rows[0].content === 'string') {
-        main.innerHTML = rows[0].content;
+        return applyPageEdits(rows[0].content);
       }
     }).catch(function (error) {
       console.error('Could not apply published page content:', error);

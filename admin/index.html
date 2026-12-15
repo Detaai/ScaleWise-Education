@@ -42,15 +42,17 @@
         </div>
         <section id="page-editor" hidden>
           <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1 id="page-editor-title">Edit page</h1></div></div>
-          <div class="panel">
-            <p>Edit the page content as HTML. Save a draft first, then publish it to the live page.</p>
-            <textarea id="page-editor-html" class="tall" rows="24"></textarea>
-            <div class="actions" style="margin-top:12px;">
-              <button id="page-save" class="button" type="button">Save draft</button>
-              <button id="page-publish" class="button primary" type="button" disabled>Publish draft</button>
+          <p>Change the text below, save a draft, then preview or publish it. Use **double asterisks** around words for bold, and [link text](web address) for links.</p>
+          <form id="page-form" class="form-stack">
+            <div id="page-fields"></div>
+            <div class="actions">
+              <button class="button primary" id="page-save" type="submit">Save draft</button>
+              <button class="button" id="page-preview" type="button">Preview saved draft</button>
+              <button class="button" id="page-publish" type="button">Publish saved draft</button>
+              <button class="button quiet" id="page-reset" type="button">Restore original text</button>
             </div>
-            <p id="page-editor-status" role="status"></p>
-          </div>
+            <p>Preview and publish use the last saved draft. Save your changes first. Photos on pages other than the homepage are not edited here.</p>
+          </form>
         </section>
         <section id="home-editor" hidden>
         <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Edit homepage</h1></div></div>

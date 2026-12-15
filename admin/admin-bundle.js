@@ -1,4 +1,9 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
   try {
@@ -14,6 +19,22 @@ var __commonJS = (cb, mod) => function __require() {
     throw mod = 0, e;
   }
 };
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
 
 // node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
 function getTraceContextExtractor() {
@@ -21641,6 +21662,281 @@ var init_pamphlets = __esm({
   }
 });
 
+// js/page-model.js
+var require_page_model = __commonJS({
+  "js/page-model.js"(exports, module) {
+    (function(root, factory) {
+      var api = factory();
+      if (typeof module === "object" && module.exports) module.exports = api;
+      else root.ScaleWisePageModel = api;
+    })(typeof self !== "undefined" ? self : exports, function() {
+      "use strict";
+      var SELECTOR = "h1,h2,h3,h4,h5,h6,p,li,td,th,dt,dd,summary,blockquote,figcaption,a.btn";
+      var EXCLUDED = "form,script,style,noscript,[data-home-field]";
+      var INLINE = ["a", "b", "br", "code", "em", "i", "mark", "small", "span", "strong", "sub", "sup", "u"];
+      var MAX_LENGTH = 5e3;
+      var TAG = `<(?:[^>"']|"[^"]*"|'[^']*')*>`;
+      var TAG_SPLIT = new RegExp("(" + TAG + ")");
+      var TAG_PARTS = /^<(\/?)([a-zA-Z][a-zA-Z0-9]*)([\s\S]*?)\/?>$/;
+      var LABELS = {
+        h1: "Page title",
+        h2: "Heading",
+        h3: "Heading",
+        h4: "Heading",
+        h5: "Heading",
+        h6: "Heading",
+        p: "Text",
+        li: "List item",
+        td: "Table cell",
+        th: "Table heading",
+        dt: "Term",
+        dd: "Description",
+        summary: "Title",
+        blockquote: "Quote",
+        figcaption: "Caption",
+        a: "Button"
+      };
+      function hash(text) {
+        var value = 5381;
+        for (var i = 0; i < text.length; i++) value = (value << 5) + value + text.charCodeAt(i) | 0;
+        return (value >>> 0).toString(36);
+      }
+      function decode(text) {
+        return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, function(all, code) {
+          var lower = code.toLowerCase();
+          if (lower.charAt(0) === "#") {
+            var number = lower.charAt(1) === "x" ? parseInt(lower.slice(2), 16) : parseInt(lower.slice(1), 10);
+            return number > 0 && number <= 1114111 ? String.fromCodePoint(number) : all;
+          }
+          return { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0" }[lower] || all;
+        });
+      }
+      function escapeText(text) {
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function escapeAttribute(text) {
+        return escapeText(text).replace(/"/g, "&quot;");
+      }
+      function safeUrl(url) {
+        var plain = url.replace(/[\u0000-\u0020\u007f]+/g, "");
+        if (!plain || plain.length !== url.length) return false;
+        var scheme = /^([a-z][a-z0-9+.-]*):/i.exec(plain);
+        return !scheme || ["http", "https", "mailto", "tel"].indexOf(scheme[1].toLowerCase()) !== -1;
+      }
+      function tagNames(html) {
+        var names = [];
+        html.split(TAG_SPLIT).forEach(function(part) {
+          var match = part.charAt(0) === "<" ? TAG_PARTS.exec(part) : null;
+          if (match) names.push(match[2].toLowerCase());
+        });
+        return names;
+      }
+      function attribute(attributes, name) {
+        var match = new RegExp("(?:^|\\s)" + name + `\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i").exec(attributes);
+        return match ? decode(match[1] !== void 0 ? match[1] : match[2]) : null;
+      }
+      function sanitize(html) {
+        return String(html).replace(/<!--[\s\S]*?-->/g, "").split(TAG_SPLIT).map(function(part) {
+          if (part.charAt(0) !== "<") return part;
+          var match = TAG_PARTS.exec(part);
+          if (!match) return "";
+          var name = match[2].toLowerCase();
+          if (INLINE.indexOf(name) === -1) return "";
+          if (match[1]) return name === "br" ? "" : "</" + name + ">";
+          if (name === "br") return "<br>";
+          var result = "<" + name;
+          var className = attribute(match[3], "class");
+          if (className && /^[\w\- ]+$/.test(className)) result += ' class="' + className + '"';
+          if (name === "a") {
+            var href = attribute(match[3], "href");
+            if (href !== null && safeUrl(href)) result += ' href="' + escapeAttribute(href) + '"';
+            var title = attribute(match[3], "title");
+            if (title) result += ' title="' + escapeAttribute(title) + '"';
+          }
+          return result + ">";
+        }).join("");
+      }
+      function fromMarkdown(text) {
+        return escapeText(String(text)).replace(/\[([^\[\]]*)\]\(([^()\s]+)\)/g, function(all, label, url) {
+          var raw = url.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+          return safeUrl(raw) ? '<a href="' + escapeAttribute(raw) + '">' + label + "</a>" : label;
+        }).replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>").replace(/\r?\n/g, "<br>");
+      }
+      function toMarkdown(html) {
+        var out = "";
+        var canonical = "";
+        var links = [];
+        var bold = 0;
+        var parts = html.split(TAG_SPLIT);
+        for (var i = 0; i < parts.length; i++) {
+          var part = parts[i];
+          if (!part) continue;
+          if (part.charAt(0) !== "<") {
+            var text = decode(part);
+            if (/\*\*|[\[\]]/.test(text)) return null;
+            out += text.replace(/[ \t\r\n]+/g, " ");
+            canonical += escapeText(text);
+            continue;
+          }
+          var match = TAG_PARTS.exec(part);
+          if (!match) return null;
+          var closing = match[1] === "/";
+          var name = match[2].toLowerCase();
+          var attributes = match[3];
+          if (name === "br") {
+            out += "\n";
+            canonical += "<br>";
+            continue;
+          }
+          if (name === "strong" || name === "b") {
+            if (!closing && attributes.trim()) return null;
+            if (closing) {
+              if (!bold) return null;
+              bold--;
+            } else bold++;
+            out += "**";
+            canonical += closing ? "</strong>" : "<strong>";
+            continue;
+          }
+          if (name !== "a") return null;
+          if (closing) {
+            if (!links.length) return null;
+            var url = links.pop();
+            out += "](" + url + ")";
+            canonical += "</a>";
+          } else {
+            var href = /^\s+href\s*=\s*"([^"]*)"\s*$/.exec(attributes);
+            if (!href || links.length) return null;
+            var target = decode(href[1]);
+            if (!safeUrl(target) || /[()\[\]\s]/.test(target)) return null;
+            links.push(target);
+            out += "[";
+            canonical += '<a href="' + escapeAttribute(target) + '">';
+          }
+        }
+        if (bold || links.length) return null;
+        out = out.replace(/ *\n */g, "\n").replace(/^ +| +$/g, "");
+        return sameHtml(fromMarkdown(out), canonical) ? out : null;
+      }
+      function sameHtml(a, b) {
+        function normalize(html) {
+          return html.replace(/\s+/g, " ").replace(/ ?<br> ?/g, "<br>").trim();
+        }
+        return normalize(a) === normalize(b);
+      }
+      function describe(html) {
+        var markdown = toMarkdown(html);
+        return markdown === null ? { mode: "html", value: sanitize(html).replace(/[ \t\r\n]+/g, " ").trim() } : { mode: "md", value: markdown };
+      }
+      function render(mode, value) {
+        return mode === "html" ? sanitize(value) : fromMarkdown(value);
+      }
+      function editable(element) {
+        if (element.closest(EXCLUDED) || element.querySelector(SELECTOR)) return false;
+        var html = element.innerHTML;
+        if (!html.trim() || !element.textContent.trim()) return false;
+        return tagNames(html).every(function(name) {
+          return INLINE.indexOf(name) !== -1;
+        });
+      }
+      function collect(container) {
+        var counts = {};
+        var entries = [];
+        var group = -1;
+        var groupLabel = "";
+        Array.prototype.forEach.call(container.querySelectorAll(SELECTOR), function(element) {
+          if (!editable(element)) return;
+          var tag = element.tagName.toLowerCase();
+          var startsGroup = tag === "h1" || tag === "h2";
+          if (startsGroup || group === -1) {
+            group++;
+            groupLabel = startsGroup ? element.textContent.replace(/\s+/g, " ").trim().slice(0, 60) : "Top of page";
+          }
+          var key = group + ":" + (LABELS[tag] || "Text");
+          counts[key] = (counts[key] || 0) + 1;
+          var description = describe(element.innerHTML);
+          entries.push({
+            index: entries.length,
+            element,
+            hash: hash(element.innerHTML.trim()),
+            group: String(group),
+            groupLabel,
+            label: (LABELS[tag] || "Text") + " " + counts[key],
+            mode: description.mode,
+            value: description.value
+          });
+        });
+        return entries;
+      }
+      function validEdit(edit) {
+        return Boolean(edit) && Number.isInteger(edit.i) && edit.i >= 0 && typeof edit.h === "string" && (edit.m === "md" || edit.m === "html") && typeof edit.v === "string" && edit.v.length <= MAX_LENGTH;
+      }
+      function parseContent(text) {
+        var content;
+        try {
+          content = typeof text === "string" ? JSON.parse(text) : text;
+        } catch (error) {
+          return null;
+        }
+        if (!content || content.version !== 1 || !Array.isArray(content.edits)) return null;
+        return { edits: content.edits.filter(validEdit) };
+      }
+      function matchEdits(entries, edits) {
+        var used = {};
+        var matched = {};
+        edits.forEach(function(edit) {
+          var target = entries[edit.i];
+          if (!target || target.hash !== edit.h || used[target.index]) {
+            target = entries.filter(function(entry) {
+              return entry.hash === edit.h && !used[entry.index];
+            })[0];
+          }
+          if (!target) return;
+          used[target.index] = true;
+          matched[target.index] = edit;
+        });
+        return matched;
+      }
+      function buildContent(entries, values) {
+        var edits = [];
+        entries.forEach(function(entry) {
+          var value = values[entry.index];
+          if (typeof value === "string" && value !== entry.value) {
+            edits.push({ i: entry.index, h: entry.hash, m: entry.mode, v: value });
+          }
+        });
+        return JSON.stringify({ version: 1, edits });
+      }
+      function apply(container, content) {
+        var parsed = parseContent(content);
+        if (!parsed || !parsed.edits.length) return 0;
+        var entries = collect(container);
+        var matched = matchEdits(entries, parsed.edits);
+        var count = 0;
+        entries.forEach(function(entry) {
+          var edit = matched[entry.index];
+          if (!edit) return;
+          entry.element.innerHTML = render(edit.m, edit.v);
+          count++;
+        });
+        return count;
+      }
+      return {
+        collect,
+        matchEdits,
+        parseContent,
+        buildContent,
+        apply,
+        render,
+        sanitize,
+        toMarkdown,
+        fromMarkdown,
+        MAX_LENGTH
+      };
+    });
+  }
+});
+
 // admin/app.js
 var require_app = __commonJS({
   "admin/app.js"() {
@@ -21648,6 +21944,7 @@ var require_app = __commonJS({
     init_home_model();
     init_records_storage();
     init_pamphlets();
+    var import_page_model = __toESM(require_page_model());
     var PROJECT_URL = "https://pjnvzwmvngbeoxrorucv.supabase.co";
     var PUBLISHABLE_KEY = "sb_publishable_-oXkVL8n3FeA-YVqmU6_ug_hCNzs1Q3";
     var client = createClient(PROJECT_URL, PUBLISHABLE_KEY, { auth: { storage: sessionStorage } });
@@ -21681,17 +21978,19 @@ var require_app = __commonJS({
     var pageTabs = document.getElementById("page-tabs");
     var pageEditor = document.getElementById("page-editor");
     var pageEditorTitle = document.getElementById("page-editor-title");
-    var pageEditorHtml = document.getElementById("page-editor-html");
+    var pageForm = document.getElementById("page-form");
+    var pageFields = document.getElementById("page-fields");
     var pageSave = document.getElementById("page-save");
+    var pagePreview = document.getElementById("page-preview");
     var pagePublish = document.getElementById("page-publish");
-    var pageEditorStatus = document.getElementById("page-editor-status");
+    var pageReset = document.getElementById("page-reset");
     var source;
     var draft;
     var crewManifest;
     var saved = false;
     var dirty = false;
     var menuLoaded = false;
-    var currentPageSlug = "";
+    var pageState = null;
     var menuOptions = [
       ["index.html", "Home"],
       ["about.html", "About Us"],
@@ -21706,7 +22005,6 @@ var require_app = __commonJS({
       ["contact.html", "Book a Program"]
     ];
     var pageOptions = [
-      ["home", "index.html", "Home"],
       ["about", "about.html", "About Us"],
       ["programs", "programs.html", "Programs"],
       ["species", "species.html", "Species"],
@@ -21739,6 +22037,15 @@ var require_app = __commonJS({
       preview.disabled = value || !saved;
       publish.disabled = value || !saved;
       menuSave.disabled = value || !menuLoaded;
+      updatePageButtons(value);
+    }
+    function updatePageButtons(isBusy = false) {
+      const ready = Boolean(pageState && pageState.loaded);
+      const current = ready && pageState.saved && !pageState.dirty;
+      pageSave.disabled = isBusy || !ready;
+      pageReset.disabled = isBusy || !ready;
+      pagePreview.disabled = isBusy || !current;
+      pagePublish.disabled = isBusy || !current;
     }
     function element(tag, text, className) {
       const result = document.createElement(tag);
@@ -22021,6 +22328,8 @@ var require_app = __commonJS({
         menuLoaded = false;
         menuPages.replaceChildren();
         menuStatus.textContent = "";
+        pageState = null;
+        pageFields.replaceChildren();
         pageTabs.hidden = true;
         pageTabs.replaceChildren();
         fileList.replaceChildren();
@@ -22095,9 +22404,9 @@ var require_app = __commonJS({
       storagePanel.hidden = section !== "#file-storage";
       pamphletPanel.hidden = section !== "#pamphlets";
       for (const tab of pageTabs.querySelectorAll(".page-tab")) {
-        tab.classList.toggle("active", tab.hash === section);
+        tab.classList.toggle("active", tab.hash === section || tab.hash === "#home-editor" && section === "#crew-editor");
       }
-      if (isPageEditor) openPageEditor(section.slice("#page-".length));
+      if (!workspace.hidden && isPageEditor) openPageEditor(section.slice("#page-".length));
       if (!workspace.hidden && !menuPanel.hidden && !menuLoaded) loadMenu();
       if (!workspace.hidden && !storagePanel.hidden) loadFiles();
       if (!workspace.hidden && !pamphletPanel.hidden) loadPamphlets();
@@ -22106,67 +22415,189 @@ var require_app = __commonJS({
     showSection();
     function renderPageTabs() {
       pageTabs.replaceChildren();
-      for (const [slug, file, label] of pageOptions) {
+      const home = element("a", "Home", "page-tab");
+      home.href = "#home-editor";
+      pageTabs.append(home);
+      for (const [slug, , label] of pageOptions) {
         const tab = element("a", label, "page-tab");
         tab.href = `#page-${slug}`;
-        tab.dataset.pageSlug = slug;
-        tab.dataset.pageFile = file;
         pageTabs.append(tab);
       }
     }
+    function pageProblem(error) {
+      if (error && error.code === "PGRST205") {
+        return "Page editing is not set up in Supabase yet. Run the page tables SQL in the Supabase SQL Editor, then reload.";
+      }
+      return error && error.message || "An unexpected error occurred.";
+    }
+    function markPageDirty() {
+      if (!pageState.dirty) message("You have unsaved changes. Save the draft before previewing or publishing.");
+      pageState.dirty = true;
+      updatePageButtons(false);
+    }
+    function renderPageFields(values) {
+      pageFields.replaceChildren();
+      const groups = /* @__PURE__ */ new Map();
+      for (const entry of pageState.entries) {
+        if (!groups.has(entry.group)) {
+          const details = element("details", void 0, "panel");
+          details.open = groups.size === 0;
+          details.append(element("summary", entry.groupLabel));
+          const container = element("div", void 0, "fields");
+          details.append(container);
+          pageFields.append(details);
+          groups.set(entry.group, container);
+        }
+        const label = element("label", entry.label);
+        if (entry.mode === "html") {
+          label.append(element("span", "Contains special formatting. Keep the HTML tags in place.", "field-note"));
+        }
+        const input = element("textarea");
+        input.name = "page_field_" + entry.index;
+        input.value = values[entry.index];
+        input.maxLength = import_page_model.default.MAX_LENGTH;
+        input.rows = Math.min(10, Math.max(1, Math.ceil(input.value.length / 90) + input.value.split("\n").length - 1));
+        label.classList.toggle("changed", input.value !== entry.value);
+        label.append(input);
+        groups.get(entry.group).append(label);
+      }
+      if (!pageState.entries.length) pageFields.append(element("p", "This page has no editable text."));
+    }
+    function pageValues() {
+      const values = {};
+      for (const entry of pageState.entries) {
+        values[entry.index] = pageFields.querySelector(`[name="page_field_${entry.index}"]`).value.trim();
+      }
+      return values;
+    }
     async function openPageEditor(slug) {
       const option = pageOptions.find(([pageSlug]) => pageSlug === slug);
-      if (!option) return;
+      if (!option || pageState && pageState.slug === slug) return;
       const [, file, label] = option;
-      currentPageSlug = slug;
+      const current = { slug, file, label, entries: [], saved: false, dirty: false, loaded: false };
+      pageState = current;
       pageEditorTitle.textContent = `Edit ${label}`;
-      pageEditorStatus.textContent = "Loading page\u2026";
-      pageSave.disabled = true;
-      pagePublish.disabled = true;
+      pageFields.replaceChildren();
+      busy(true);
+      message("Loading page\u2026");
       try {
         const response = await fetch(`../${file}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`Could not load ${file}.`);
-        const document2 = new DOMParser().parseFromString(await response.text(), "text/html");
-        const main = document2.querySelector("main");
-        const originalContent = main ? main.innerHTML : "";
-        const draftResult = await client.from("scalewise_page_draft").select("content").eq("slug", slug).maybeSingle();
-        if (draftResult.error && draftResult.error.code !== "PGRST205") throw draftResult.error;
-        pageEditorHtml.value = draftResult.data?.content || originalContent;
-        pageEditorStatus.textContent = draftResult.data ? "Saved draft loaded." : "Showing the original page content.";
-        pageSave.disabled = false;
+        const container = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("main");
+        if (!container) throw new Error(`${file} has no page content to edit.`);
+        const entries = import_page_model.default.collect(container);
+        const result = await client.from("scalewise_page_draft").select("content").eq("slug", slug).maybeSingle();
+        if (pageState !== current) return;
+        if (result.error && result.error.code !== "PGRST205") throw result.error;
+        const parsed = result.data ? import_page_model.default.parseContent(result.data.content) : null;
+        const matched = parsed ? import_page_model.default.matchEdits(entries, parsed.edits) : {};
+        const values = {};
+        let used = 0;
+        for (const entry of entries) {
+          const edit = matched[entry.index];
+          const usable = edit && edit.m === entry.mode;
+          if (usable) used++;
+          values[entry.index] = usable ? edit.v : entry.value;
+        }
+        current.entries = entries;
+        current.saved = Boolean(parsed);
+        current.loaded = true;
+        renderPageFields(values);
+        if (result.error) message(pageProblem(result.error), true);
+        else if (parsed && used < parsed.edits.length) message("Some saved changes no longer match this page and were left out. Review the text, then save again.", true);
+        else message(parsed ? "Saved draft loaded. Changes are not live until you select Publish." : "Showing the current page text. Save a draft to enable preview and publishing.");
       } catch (error) {
-        pageEditorStatus.textContent = error.message || "Could not load this page.";
+        if (pageState === current) {
+          pageState = null;
+          fail(error);
+        }
+      } finally {
+        if (pageState === current || pageState === null) busy(false);
       }
     }
-    pageEditorHtml.addEventListener("input", () => {
-      if (currentPageSlug) pagePublish.disabled = true;
+    pageForm.addEventListener("input", (event) => {
+      if (!pageState || !pageState.loaded || !event.target.name) return;
+      const entry = pageState.entries[Number(event.target.name.replace("page_field_", ""))];
+      event.target.closest("label").classList.toggle("changed", event.target.value.trim() !== entry.value);
+      markPageDirty();
     });
-    pageSave.addEventListener("click", async () => {
-      if (!currentPageSlug) return;
-      pageSave.disabled = true;
-      pageEditorStatus.textContent = "Saving draft\u2026";
+    pageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!pageState || !pageState.loaded) return;
+      const values = pageValues();
+      const blank = pageState.entries.find((entry) => !values[entry.index]);
+      if (blank) {
+        const field = pageFields.querySelector(`[name="page_field_${blank.index}"]`);
+        field.closest("details").open = true;
+        field.focus();
+        message(`${blank.label} in "${blank.groupLabel}" cannot be empty.`, true);
+        return;
+      }
+      const current = pageState;
+      busy(true);
+      message("Saving draft\u2026");
       try {
-        const result = await client.from("scalewise_page_draft").upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: "slug" });
+        const result = await client.from("scalewise_page_draft").upsert({ slug: current.slug, content: import_page_model.default.buildContent(current.entries, values) }, { onConflict: "slug" });
         if (result.error) throw result.error;
-        pagePublish.disabled = false;
-        pageEditorStatus.textContent = "Draft saved. Publish it to update the live page.";
+        current.saved = true;
+        current.dirty = false;
+        message("Draft saved privately. It is not live yet.");
       } catch (error) {
-        pageEditorStatus.textContent = error.message || "Could not save this draft.";
+        message(pageProblem(error), true);
       } finally {
-        pageSave.disabled = false;
+        busy(false);
+      }
+    });
+    async function savedPageContent() {
+      const result = await client.from("scalewise_page_draft").select("content").eq("slug", pageState.slug).maybeSingle();
+      if (result.error) throw result.error;
+      if (!result.data || !import_page_model.default.parseContent(result.data.content)) throw new Error("Save a draft first.");
+      return result.data.content;
+    }
+    pagePreview.addEventListener("click", async () => {
+      const popup = window.open("about:blank", "_blank");
+      if (!popup) {
+        message("Allow pop-ups to open the preview.", true);
+        return;
+      }
+      busy(true);
+      message("Preparing private preview\u2026");
+      try {
+        const content = await savedPageContent();
+        popup.sessionStorage.clear();
+        popup.sessionStorage.setItem("scalewise-page-preview", content);
+        popup.opener = null;
+        popup.location.href = new URL(`../${pageState.file}?admin-preview=page`, window.location.href).href;
+        message("Opened the saved draft preview.");
+      } catch (error) {
+        popup.close();
+        message(pageProblem(error), true);
+      } finally {
+        busy(false);
       }
     });
     pagePublish.addEventListener("click", async () => {
-      if (!currentPageSlug) return;
-      pagePublish.disabled = true;
-      pageEditorStatus.textContent = "Publishing page\u2026";
+      if (!window.confirm(`Publish the last saved ${pageState.label} draft for everyone to see?`)) return;
+      busy(true);
+      message("Publishing saved draft\u2026");
       try {
-        const result = await client.from("scalewise_page_published").upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: "slug" });
+        const content = await savedPageContent();
+        const result = await client.from("scalewise_page_published").upsert({ slug: pageState.slug, content }, { onConflict: "slug" });
         if (result.error) throw result.error;
-        pageEditorStatus.textContent = "Page published.";
+        message("The saved draft is published.");
       } catch (error) {
-        pageEditorStatus.textContent = error.message || "Could not publish this page.";
+        message(pageProblem(error), true);
+      } finally {
+        busy(false);
       }
+    });
+    pageReset.addEventListener("click", () => {
+      if (!pageState || !pageState.loaded) return;
+      if (!window.confirm("Put the original text back in every field? Nothing changes on the website until you save and publish.")) return;
+      const values = {};
+      for (const entry of pageState.entries) values[entry.index] = entry.value;
+      renderPageFields(values);
+      markPageDirty();
     });
     function pamphletMessage(text, isError = false) {
       pamphletStatus.textContent = text;

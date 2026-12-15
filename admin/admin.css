@@ -61,6 +61,9 @@ details.panel > p { margin-top: 15px; }
 #status.error, .error { color: #ffb8a9; }
 footer { padding: 16px 24px 24px; color: #b6bc9d; font-size: 10px; letter-spacing: 1px; }
 footer span { color: #c9ac70; }
+.page-tabs { display:flex; gap:8px; overflow-x:auto; padding:10px 24px 0; }
+.page-tab { flex:none; padding:8px 12px; border:1px solid #aeb89b66; border-radius:999px; color:#f0e2bd; background:#102a1b; text-decoration:none; font-size:13px; font-weight:bold; }
+.page-tab:hover, .page-tab.active { background:#c9ac70; color:#132516; }
 [hidden] { display: none !important; }
 @media (max-width: 600px) {
   body { padding: 10px; }

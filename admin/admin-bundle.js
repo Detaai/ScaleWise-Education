@@ -15,18 +15,18 @@ var __commonJS = (cb, mod) => function __require() {
   }
 };
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
+// node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
 function getTraceContextExtractor() {
   return globalThis[EXTRACTOR_KEY];
 }
 var EXTRACTOR_KEY;
 var init_tracingRegistry = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs"() {
+  "node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs"() {
     EXTRACTOR_KEY = /* @__PURE__ */ Symbol.for("@supabase/supabase-js.traceContextExtractor");
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/tslib/tslib.es6.mjs
+// node_modules/tslib/tslib.es6.mjs
 function __rest(s, e) {
   var t = {};
   for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
@@ -66,14 +66,14 @@ function __awaiter(thisArg, _arguments, P, generator) {
   });
 }
 var init_tslib_es6 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/tslib/tslib.es6.mjs"() {
+  "node_modules/tslib/tslib.es6.mjs"() {
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/helper.js
+// node_modules/@supabase/functions-js/dist/module/helper.js
 var resolveFetch;
 var init_helper = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/helper.js"() {
+  "node_modules/@supabase/functions-js/dist/module/helper.js"() {
     resolveFetch = (customFetch) => {
       if (customFetch) {
         return (...args) => customFetch(...args);
@@ -83,10 +83,10 @@ var init_helper = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/types.js
+// node_modules/@supabase/functions-js/dist/module/types.js
 var FunctionsError, FunctionsFetchError, FunctionsRelayError, FunctionsHttpError, FunctionRegion;
 var init_types = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/types.js"() {
+  "node_modules/@supabase/functions-js/dist/module/types.js"() {
     FunctionsError = class extends Error {
       constructor(message, name = "FunctionsError", context) {
         super(message);
@@ -136,10 +136,10 @@ var init_types = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/FunctionsClient.js
+// node_modules/@supabase/functions-js/dist/module/FunctionsClient.js
 var FunctionsClient;
 var init_FunctionsClient = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/FunctionsClient.js"() {
+  "node_modules/@supabase/functions-js/dist/module/FunctionsClient.js"() {
     init_tslib_es6();
     init_helper();
     init_types();
@@ -419,14 +419,14 @@ var init_FunctionsClient = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/index.js
+// node_modules/@supabase/functions-js/dist/module/index.js
 var init_module = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/functions-js/dist/module/index.js"() {
+  "node_modules/@supabase/functions-js/dist/module/index.js"() {
     init_FunctionsClient();
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/postgrest-js/dist/index.mjs
+// node_modules/@supabase/postgrest-js/dist/index.mjs
 function _typeof(o) {
   "@babel/helpers - typeof";
   return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
@@ -602,7 +602,7 @@ function withTimeout(fetch$1, timeout) {
 }
 var PostgrestError, DEFAULT_MAX_RETRIES, getRetryDelay, RETRYABLE_STATUS_CODES, RETRYABLE_METHODS, PostgrestBuilder, PostgrestTransformBuilder, PostgrestReservedCharsRegexp, PostgrestFilterBuilder, PostgrestQueryBuilder, PostgrestClient;
 var init_dist = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/postgrest-js/dist/index.mjs"() {
+  "node_modules/@supabase/postgrest-js/dist/index.mjs"() {
     PostgrestError = class extends Error {
       /**
       * @example
@@ -4351,10 +4351,10 @@ ${cause.stack}`;
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js
+// node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js
 var WebSocketFactory, websocket_factory_default;
 var init_websocket_factory = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js"() {
     WebSocketFactory = class {
       /**
        * Static-only utility – prevent instantiation.
@@ -4459,18 +4459,18 @@ Suggested solution: ${env.workaround}`;
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/version.js
+// node_modules/@supabase/realtime-js/dist/module/lib/version.js
 var version;
 var init_version = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/version.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/version.js"() {
     version = "2.120.0";
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/constants.js
+// node_modules/@supabase/realtime-js/dist/module/lib/constants.js
 var DEFAULT_VERSION, VSN_1_0_0, VSN_2_0_0, DEFAULT_VSN, DEFAULT_TIMEOUT, DEFAULT_POSTGRES_CHANGES_WAIT_TIMEOUT, POSTGRES_CHANGES_WAIT_ERROR_GRACE, MAX_PUSH_BUFFER_SIZE, CHANNEL_STATES, CHANNEL_EVENTS, CONNECTION_STATE;
 var init_constants = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/constants.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/constants.js"() {
     init_version();
     DEFAULT_VERSION = `realtime-js/${version}`;
     VSN_1_0_0 = "1.0.0";
@@ -4504,10 +4504,10 @@ var init_constants = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
+// node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
 var Serializer, serializer_default;
 var init_serializer = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/serializer.js"() {
     Serializer = class _Serializer {
       constructor(allowedMetadataKeys) {
         this.HEADER_LENGTH = 1;
@@ -4658,10 +4658,10 @@ var init_serializer = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/transformers.js
+// node_modules/@supabase/realtime-js/dist/module/lib/transformers.js
 var PostgresTypes, convertChangeData, convertColumn, convertCell, noop, toBoolean, toNumber, toJson, toArray, toTimestampString, httpEndpointURL;
 var init_transformers = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/transformers.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/transformers.js"() {
     (function(PostgresTypes2) {
       PostgresTypes2["abstime"] = "abstime";
       PostgresTypes2["bool"] = "bool";
@@ -4825,10 +4825,10 @@ var init_transformers = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/phoenix/priv/static/phoenix.mjs
+// node_modules/@supabase/phoenix/priv/static/phoenix.mjs
 var closure, globalSelf, phxWindow, global2, DEFAULT_VSN2, DEFAULT_TIMEOUT2, WS_CLOSE_NORMAL, MAX_LONGPOLL_BATCH_SIZE, SOCKET_STATES, CHANNEL_STATES2, CHANNEL_EVENTS2, TRANSPORTS, XHR_STATES, AUTH_TOKEN_PREFIX, Push, Timer, Channel, Ajax, arrayBufferToBase64, LongPoll, Presence, serializer_default2, Socket;
 var init_phoenix = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/phoenix/priv/static/phoenix.mjs"() {
+  "node_modules/@supabase/phoenix/priv/static/phoenix.mjs"() {
     closure = (value) => {
       if (typeof value === "function") {
         return (
@@ -6639,7 +6639,7 @@ var init_phoenix = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js
+// node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js
 function transformState(presences) {
   return presences.metas.map((presence) => {
     const descriptors = Object.getOwnPropertyDescriptors(presence);
@@ -6661,7 +6661,7 @@ function parseCurrentPresences(currentPresences) {
 }
 var PresenceAdapter;
 var init_presenceAdapter = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js"() {
     init_phoenix();
     PresenceAdapter = class _PresenceAdapter {
       constructor(channel, opts) {
@@ -6737,10 +6737,10 @@ var init_presenceAdapter = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js
+// node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js
 var REALTIME_PRESENCE_LISTEN_EVENTS, RealtimePresence;
 var init_RealtimePresence = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js"() {
     init_presenceAdapter();
     (function(REALTIME_PRESENCE_LISTEN_EVENTS2) {
       REALTIME_PRESENCE_LISTEN_EVENTS2["SYNC"] = "sync";
@@ -6776,7 +6776,7 @@ var init_RealtimePresence = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js
+// node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js
 function normalizeChannelError(reason) {
   if (reason instanceof Error) {
     return reason;
@@ -6795,11 +6795,11 @@ function normalizeChannelError(reason) {
   return new Error("channel error: connection lost");
 }
 var init_normalizeChannelError = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js"() {
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js
+// node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js
 function phoenixChannelParams(options) {
   return {
     config: Object.assign({
@@ -6811,7 +6811,7 @@ function phoenixChannelParams(options) {
 }
 var ChannelAdapter;
 var init_channelAdapter = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js"() {
     init_constants();
     ChannelAdapter = class {
       constructor(socket, topic, params) {
@@ -6904,10 +6904,10 @@ var init_channelAdapter = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js
+// node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js
 var PostgrestReservedCharsRegexp2, needsQuoting, quote, serializeScalar, serializeIsValue, serialize, RealtimePostgresFilterBuilder;
 var init_RealtimePostgresFilterBuilder = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js"() {
     PostgrestReservedCharsRegexp2 = /[,()"\\]/;
     needsQuoting = (value) => PostgrestReservedCharsRegexp2.test(value) || value !== value.trim();
     quote = (value) => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
@@ -7023,10 +7023,10 @@ var init_RealtimePostgresFilterBuilder = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
+// node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
 var REALTIME_POSTGRES_CHANGES_LISTEN_EVENT, REALTIME_LISTEN_TYPES, REALTIME_SUBSCRIBE_STATES, RealtimeChannel;
 var init_RealtimeChannel = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js"() {
     init_constants();
     init_RealtimePresence();
     init_transformers();
@@ -7794,10 +7794,10 @@ var init_RealtimeChannel = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js
+// node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js
 var SocketAdapter;
 var init_socketAdapter = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js"() {
     init_phoenix();
     init_constants();
     SocketAdapter = class {
@@ -7913,7 +7913,7 @@ var init_socketAdapter = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
+// node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
 function createMemorySessionStorage() {
   const store = /* @__PURE__ */ new Map();
   return {
@@ -7949,7 +7949,7 @@ function resolveSessionStorage() {
 }
 var CONNECTION_TIMEOUTS, RECONNECT_INTERVALS, DEFAULT_RECONNECT_FALLBACK, WORKER_SCRIPT, RealtimeClient;
 var init_RealtimeClient = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js"() {
     init_websocket_factory();
     init_constants();
     init_serializer();
@@ -8590,9 +8590,9 @@ var init_RealtimeClient = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/index.js
+// node_modules/@supabase/realtime-js/dist/module/index.js
 var init_module2 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/realtime-js/dist/module/index.js"() {
+  "node_modules/@supabase/realtime-js/dist/module/index.js"() {
     init_RealtimeClient();
     init_RealtimeChannel();
     init_RealtimePresence();
@@ -8600,7 +8600,7 @@ var init_module2 = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/iceberg-js/dist/index.mjs
+// node_modules/iceberg-js/dist/index.mjs
 function buildUrl(baseUrl, path, query) {
   const url = new URL(path, baseUrl);
   if (query) {
@@ -8676,7 +8676,7 @@ function namespaceToPath2(namespace) {
 }
 var IcebergError, NamespaceOperations, TableOperations, IcebergRestCatalog;
 var init_dist2 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/iceberg-js/dist/index.mjs"() {
+  "node_modules/iceberg-js/dist/index.mjs"() {
     IcebergError = class extends Error {
       constructor(message, opts) {
         super(message);
@@ -9138,7 +9138,7 @@ var init_dist2 = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/storage-js/dist/index.mjs
+// node_modules/@supabase/storage-js/dist/index.mjs
 function _typeof2(o) {
   "@babel/helpers - typeof";
   return _typeof2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
@@ -9250,7 +9250,7 @@ function mergeFileOptions(fileOptions) {
 }
 var StorageError, StorageApiError, StorageUnknownError, resolveFetch2, isPlainObject, recursiveToCamel, isValidBucketName, encodeStoragePath, _getErrorMessage, handleError, _getRequestParams, defaultApi, get, post, put, head, remove, vectorsApi, BaseApiClient, _Symbol$toStringTag$1, StreamDownloadBuilder, _Symbol$toStringTag, BlobDownloadBuilder, DEFAULT_SEARCH_OPTIONS, DEFAULT_FILE_OPTIONS, StorageFileApi, version2, DEFAULT_HEADERS, StorageBucketApi, StorageAnalyticsClient, VectorIndexApi, VectorDataApi, VectorBucketApi, StorageVectorsClient, VectorBucketScope, VectorIndexScope, StorageClient;
 var init_dist3 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/storage-js/dist/index.mjs"() {
+  "node_modules/@supabase/storage-js/dist/index.mjs"() {
     init_dist2();
     StorageError = class extends Error {
       constructor(message, namespace = "storage", status, statusCode) {
@@ -12148,18 +12148,18 @@ var init_dist3 = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/version.js
+// node_modules/@supabase/auth-js/dist/module/lib/version.js
 var version3;
 var init_version2 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/version.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/version.js"() {
     version3 = "2.120.0";
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/constants.js
+// node_modules/@supabase/auth-js/dist/module/lib/constants.js
 var AUTO_REFRESH_TICK_DURATION_MS, AUTO_REFRESH_TICK_THRESHOLD, EXPIRY_MARGIN_MS, REFRESH_FAILURE_COOLDOWN_MS, GOTRUE_URL, STORAGE_KEY, DEFAULT_HEADERS2, API_VERSION_HEADER_NAME, API_VERSIONS, BASE64URL_REGEX, PKCE_FLOW_ID_PARAM, PKCE_MAX_CONCURRENT_FLOWS, JWKS_TTL;
 var init_constants2 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/constants.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/constants.js"() {
     init_version2();
     AUTO_REFRESH_TICK_DURATION_MS = 30 * 1e3;
     AUTO_REFRESH_TICK_THRESHOLD = 3;
@@ -12182,7 +12182,7 @@ var init_constants2 = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/errors.js
+// node_modules/@supabase/auth-js/dist/module/lib/errors.js
 function isAuthError(error) {
   return typeof error === "object" && error !== null && "__isAuthError" in error;
 }
@@ -12203,7 +12203,7 @@ function isAuthRefreshDiscardedError(error) {
 }
 var AuthError, AuthApiError, AuthUnknownError, CustomAuthError, AuthSessionMissingError, AuthInvalidTokenResponseError, AuthInvalidCredentialsError, AuthImplicitGrantRedirectError, AuthPKCEGrantCodeExchangeError, AuthPKCECodeVerifierMissingError, AuthRetryableFetchError, AuthRefreshDiscardedError, AuthWeakPasswordError, AuthInvalidJwtError;
 var init_errors = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/errors.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/errors.js"() {
     AuthError = class extends Error {
       constructor(message, status, code) {
         super(message);
@@ -12310,7 +12310,7 @@ var init_errors = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/base64url.js
+// node_modules/@supabase/auth-js/dist/module/lib/base64url.js
 function byteToBase64URL(byte, state, emit) {
   if (byte !== null) {
     state.queue = state.queue << 8 | byte;
@@ -12458,7 +12458,7 @@ function bytesToBase64URL(bytes) {
 }
 var TO_BASE64URL, IGNORE_BASE64URL, FROM_BASE64URL;
 var init_base64url = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/base64url.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/base64url.js"() {
     TO_BASE64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".split("");
     IGNORE_BASE64URL = " 	\n\r=".split("");
     FROM_BASE64URL = (() => {
@@ -12477,7 +12477,7 @@ var init_base64url = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/helpers.js
+// node_modules/@supabase/auth-js/dist/module/lib/helpers.js
 function expiresAt(expiresIn) {
   const timeNow = Math.round(Date.now() / 1e3);
   return timeNow + expiresIn;
@@ -12778,7 +12778,7 @@ function deepClone(obj) {
 }
 var isBrowser, localStorageWriteTests, supportsLocalStorage, resolveFetch3, looksLikeFetchResponse, setItemAsync, getItemAsync, removeItemAsync, Deferred, PKCE_FLOW_ID_PATTERN, pkceVerifierSlotKey, pkceFlowIndexKey, API_VERSION_REGEX, UUID_REGEX;
 var init_helpers = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/helpers.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/helpers.js"() {
     init_constants2();
     init_errors();
     init_base64url();
@@ -12858,7 +12858,7 @@ var init_helpers = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/fetch.js
+// node_modules/@supabase/auth-js/dist/module/lib/fetch.js
 async function handleError2(error) {
   var _a;
   if (!looksLikeFetchResponse(error)) {
@@ -12987,7 +12987,7 @@ function hasSession(data) {
 }
 var _getErrorMessage2, NETWORK_ERROR_CODES, _getRequestParams2;
 var init_fetch = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/fetch.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/fetch.js"() {
     init_tslib_es6();
     init_constants2();
     init_helpers();
@@ -13036,18 +13036,18 @@ var init_fetch = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/types.js
+// node_modules/@supabase/auth-js/dist/module/lib/types.js
 var SIGN_OUT_SCOPES;
 var init_types2 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/types.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/types.js"() {
     SIGN_OUT_SCOPES = ["global", "local", "others"];
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
+// node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
 var GoTrueAdminApi;
 var init_GoTrueAdminApi = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js"() {
+  "node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js"() {
     init_tslib_es6();
     init_fetch();
     init_helpers();
@@ -14136,7 +14136,7 @@ var init_GoTrueAdminApi = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/local-storage.js
+// node_modules/@supabase/auth-js/dist/module/lib/local-storage.js
 function memoryLocalStorageAdapter(store = {}) {
   return {
     getItem: (key) => {
@@ -14151,14 +14151,14 @@ function memoryLocalStorageAdapter(store = {}) {
   };
 }
 var init_local_storage = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/local-storage.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/local-storage.js"() {
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/locks.js
+// node_modules/@supabase/auth-js/dist/module/lib/locks.js
 var internals, LockAcquireTimeoutError;
 var init_locks = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/locks.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/locks.js"() {
     init_helpers();
     internals = {
       /**
@@ -14175,7 +14175,7 @@ var init_locks = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/polyfills.js
+// node_modules/@supabase/auth-js/dist/module/lib/polyfills.js
 function polyfillGlobalThis() {
   if (typeof globalThis === "object")
     return;
@@ -14195,11 +14195,11 @@ function polyfillGlobalThis() {
   }
 }
 var init_polyfills = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/polyfills.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/polyfills.js"() {
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js
+// node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js
 function getAddress(address) {
   if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
     throw new Error(`@supabase/auth-js: Address "${address}" is invalid.`);
@@ -14267,11 +14267,11 @@ Request ID: ${requestId}`;
 ${suffix}`;
 }
 var init_ethereum = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js"() {
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
+// node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
 function identifyRegistrationError({ error, options }) {
   var _a, _b, _c;
   const { publicKey } = options;
@@ -14420,7 +14420,7 @@ function identifyAuthenticationError({ error, options }) {
 }
 var WebAuthnError, WebAuthnUnknownError;
 var init_webauthn_errors = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js"() {
     init_webauthn();
     WebAuthnError = class extends Error {
       constructor({ message, code, cause, name }) {
@@ -14452,7 +14452,7 @@ var init_webauthn_errors = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
+// node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
 function deserializeCredentialCreationOptions(options) {
   if (!options) {
     throw new Error("Credential creation options are required");
@@ -14662,7 +14662,7 @@ function mergeCredentialRequestOptions(baseOptions, overrides) {
 }
 var WebAuthnAbortService, webAuthnAbortService, DEFAULT_CREATION_OPTIONS, DEFAULT_REQUEST_OPTIONS, WebAuthnApi;
 var init_webauthn = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/lib/webauthn.js"() {
+  "node_modules/@supabase/auth-js/dist/module/lib/webauthn.js"() {
     init_tslib_es6();
     init_base64url();
     init_errors();
@@ -14985,10 +14985,10 @@ var init_webauthn = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
+// node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
 var DEFAULT_OPTIONS, GLOBAL_JWKS, deprecatedLockWarned, GoTrueClient, GoTrueClient_default;
 var init_GoTrueClient = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js"() {
+  "node_modules/@supabase/auth-js/dist/module/GoTrueClient.js"() {
     init_GoTrueAdminApi();
     init_constants2();
     init_errors();
@@ -20419,26 +20419,26 @@ var init_GoTrueClient = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js
+// node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js
 var init_AuthAdminApi = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js"() {
+  "node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js"() {
     init_GoTrueAdminApi();
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/AuthClient.js
+// node_modules/@supabase/auth-js/dist/module/AuthClient.js
 var AuthClient, AuthClient_default;
 var init_AuthClient = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/AuthClient.js"() {
+  "node_modules/@supabase/auth-js/dist/module/AuthClient.js"() {
     init_GoTrueClient();
     AuthClient = GoTrueClient_default;
     AuthClient_default = AuthClient;
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/index.js
+// node_modules/@supabase/auth-js/dist/module/index.js
 var init_module3 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/auth-js/dist/module/index.js"() {
+  "node_modules/@supabase/auth-js/dist/module/index.js"() {
     init_GoTrueAdminApi();
     init_GoTrueClient();
     init_AuthAdminApi();
@@ -20449,7 +20449,7 @@ var init_module3 = __esm({
   }
 });
 
-// ../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/supabase-js/dist/index.mjs
+// node_modules/@supabase/supabase-js/dist/index.mjs
 function _typeof3(o) {
   "@babel/helpers - typeof";
   return _typeof3 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
@@ -20736,7 +20736,7 @@ function shouldShowDeprecationWarning() {
 }
 var version4, CLIENT_INFO_HEADER, DEFAULT_HEADERS3, DEFAULT_GLOBAL_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_AUTH_OPTIONS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, resolveFetch4, resolveHeadersConstructor, isNewApiKey, TEMP_KEY_PREFIX, warnedKeySubtypes, checkApiKeyFormat, fetchWithAuth, warnedMissingTracingRuntime, warnedNonW3CPropagator, warnedTopLevelSchema, isClientInfoHeader, RESERVED_CLIENT_INFO_KEYS, SupabaseAuthClient, SupabaseClient, createClient;
 var init_dist4 = __esm({
-  "../../../../../.copilot/session-state/e7747019-4301-4a1e-9d49-755835ae8602/files/web-admin-build/node_modules/@supabase/supabase-js/dist/index.mjs"() {
+  "node_modules/@supabase/supabase-js/dist/index.mjs"() {
     init_tracingRegistry();
     init_module();
     init_dist();
@@ -21519,12 +21519,135 @@ var init_records_storage = __esm({
   }
 });
 
+// admin/pamphlets.mjs
+function validPamphletUrl(url, projectUrl) {
+  if (ORIGINALS.has(url)) return true;
+  try {
+    const parsed = new URL(url);
+    const prefix = "/storage/v1/object/public/" + PUBLIC + "/";
+    return parsed.origin === projectUrl && parsed.pathname.startsWith(prefix) && KEY.test(parsed.pathname.slice(prefix.length)) && !parsed.search && !parsed.hash;
+  } catch {
+    return false;
+  }
+}
+function createPamphlets(client, projectUrl) {
+  const drafts = client.storage.from(DRAFTS);
+  const publishedFiles = client.storage.from(PUBLIC);
+  async function rows(table) {
+    const { data, error } = await client.from(table).select("*").order("position");
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error("Could not load pamphlets.");
+    return data;
+  }
+  async function write(table, value) {
+    const { error } = await client.from(table).upsert(value, { onConflict: "id" });
+    if (error) throw error;
+  }
+  return {
+    async list() {
+      const [items, publicItems] = await Promise.all([rows("scalewise_pamphlets"), rows("scalewise_pamphlets_published")]);
+      return items.map((item) => {
+        const published = publicItems.find((row) => row.id === item.id);
+        if (!item.id || !item.title || item.draft_key && !KEY.test(item.draft_key) || item.original_path && !ORIGINALS.has(item.original_path) || published && !validPamphletUrl(published.url, projectUrl)) {
+          throw new Error("A pamphlet record is invalid. Check its settings in Supabase.");
+        }
+        return { ...item, published };
+      });
+    },
+    async upload(item, file) {
+      if (!file || file.size < 5 || file.size > 50 * 1024 * 1024 || new TextDecoder().decode(await file.slice(0, 5).arrayBuffer()) !== "%PDF-") {
+        throw new Error("Choose a valid PDF up to 50 MB.");
+      }
+      const key = crypto.randomUUID() + ".pdf";
+      const { error } = await drafts.upload(key, file, { contentType: "application/pdf", upsert: false });
+      if (error) throw error;
+      try {
+        const { published, ...record } = item;
+        await write("scalewise_pamphlets", { ...record, draft_key: key });
+      } catch (error2) {
+        const cleanup = await drafts.remove([key]);
+        if (cleanup.error) console.error("Could not remove the unlinked PDF upload:", cleanup.error);
+        throw error2;
+      }
+      if (item.draft_key) {
+        const result = await drafts.remove([item.draft_key]);
+        if (result.error) throw new Error("The new PDF was saved, but the old private PDF could not be deleted: " + result.error.message);
+      }
+    },
+    async add(title, file) {
+      title = title.trim();
+      if (!title || title.length > 200) throw new Error("Enter a title of 1\u2013200 characters.");
+      const item = { id: crypto.randomUUID(), title, draft_key: null, original_path: null, position: 100 };
+      await this.upload(item, file);
+    },
+    async download(item) {
+      if (item.draft_key) {
+        const { data, error } = await drafts.download(item.draft_key);
+        if (error) throw error;
+        if (!data) throw new Error("Could not download the draft PDF.");
+        return data;
+      }
+      if (!item.original_path) throw new Error("This pamphlet has no PDF.");
+      const response = await fetch("../" + item.original_path);
+      if (!response.ok) throw new Error("Could not download the original PDF.");
+      return response.blob();
+    },
+    async publish(item, visible) {
+      let url = item.original_path;
+      if (item.draft_key) {
+        const file = await this.download(item);
+        const { error } = await publishedFiles.upload(item.draft_key, file, { contentType: "application/pdf", upsert: true });
+        if (error) throw error;
+        url = publishedFiles.getPublicUrl(item.draft_key).data.publicUrl;
+      }
+      if (!validPamphletUrl(url, projectUrl)) throw new Error("This pamphlet has no valid PDF to publish.");
+      await write("scalewise_pamphlets_published", { id: item.id, title: item.title, url, visible, position: item.position });
+    },
+    async remove(item) {
+      let result;
+      if (item.published) {
+        result = await client.from("scalewise_pamphlets_published").delete().eq("id", item.id).select("id").maybeSingle();
+        if (result.error) throw result.error;
+        if (!result.data) throw new Error("The public link was not removed. Reload the guides and try again.");
+      }
+      result = await client.from("scalewise_pamphlets").delete().eq("id", item.id).select("id").maybeSingle();
+      if (result.error) throw new Error("The public link was removed, but the pamphlet could not be deleted: " + result.error.message);
+      if (!result.data) throw new Error("The pamphlet was not deleted. Reload the guides and try again.");
+      if (item.published && !ORIGINALS.has(item.published.url)) {
+        const key = new URL(item.published.url).pathname.split("/").pop();
+        result = await publishedFiles.remove([key]);
+        if (result.error) throw new Error("The guide was removed, but its published PDF could not be deleted: " + result.error.message);
+      }
+      if (item.draft_key) {
+        result = await drafts.remove([item.draft_key]);
+        if (result.error) throw new Error("The pamphlet was removed, but its private PDF could not be deleted: " + result.error.message);
+      }
+    }
+  };
+}
+var DRAFTS, PUBLIC, KEY, ORIGINALS;
+var init_pamphlets = __esm({
+  "admin/pamphlets.mjs"() {
+    DRAFTS = "scalewise-pamphlet-drafts";
+    PUBLIC = "scalewise-pamphlet-public";
+    KEY = /^[0-9a-f-]{36}\.pdf$/i;
+    ORIGINALS = /* @__PURE__ */ new Set([
+      "documents/ball-python-care-guide.pdf",
+      "documents/King%20snake%20Care%20guide%20(1).pdf",
+      "documents/gopher-snake-care-guide.pdf",
+      "documents/Chuckwalla%20Care%20guide.pdf",
+      "documents/kingsnake-care-guide.pdf"
+    ]);
+  }
+});
+
 // admin/app.js
 var require_app = __commonJS({
   "admin/app.js"() {
     init_dist4();
     init_home_model();
     init_records_storage();
+    init_pamphlets();
     var PROJECT_URL = "https://pjnvzwmvngbeoxrorucv.supabase.co";
     var PUBLISHABLE_KEY = "sb_publishable_-oXkVL8n3FeA-YVqmU6_ug_hCNzs1Q3";
     var client = createClient(PROJECT_URL, PUBLISHABLE_KEY, { auth: { storage: sessionStorage } });
@@ -21537,6 +21660,7 @@ var require_app = __commonJS({
     var preview = document.getElementById("preview");
     var publish = document.getElementById("publish");
     var files = createRecordsStorage(client);
+    var pamphlets = createPamphlets(client, PROJECT_URL);
     var adminHome = document.getElementById("admin-home");
     var homeEditor = document.getElementById("home-editor");
     var crewControls = document.getElementById("crew-controls");
@@ -21550,12 +21674,24 @@ var require_app = __commonJS({
     var uploadForm = document.getElementById("file-upload");
     var fileList = document.getElementById("file-list");
     var fileStatus = document.getElementById("file-status");
+    var pamphletPanel = document.getElementById("pamphlets");
+    var pamphletList = document.getElementById("pamphlet-list");
+    var pamphletStatus = document.getElementById("pamphlet-status");
+    var pamphletAdd = document.getElementById("pamphlet-add");
+    var pageTabs = document.getElementById("page-tabs");
+    var pageEditor = document.getElementById("page-editor");
+    var pageEditorTitle = document.getElementById("page-editor-title");
+    var pageEditorHtml = document.getElementById("page-editor-html");
+    var pageSave = document.getElementById("page-save");
+    var pagePublish = document.getElementById("page-publish");
+    var pageEditorStatus = document.getElementById("page-editor-status");
     var source;
     var draft;
     var crewManifest;
     var saved = false;
     var dirty = false;
     var menuLoaded = false;
+    var currentPageSlug = "";
     var menuOptions = [
       ["index.html", "Home"],
       ["about.html", "About Us"],
@@ -21568,6 +21704,21 @@ var require_app = __commonJS({
       ["reviews.html", "Reviews"],
       ["safety.html", "Safety & Policies"],
       ["contact.html", "Book a Program"]
+    ];
+    var pageOptions = [
+      ["home", "index.html", "Home"],
+      ["about", "about.html", "About Us"],
+      ["programs", "programs.html", "Programs"],
+      ["species", "species.html", "Species"],
+      ["conservation", "conservation.html", "Conservation"],
+      ["animal-care", "animal-care.html", "Animal Care"],
+      ["adoption", "adoption.html", "Adoptions"],
+      ["faq", "faq.html", "FAQ"],
+      ["reviews", "reviews.html", "Reviews"],
+      ["safety", "safety.html", "Safety & Policies"],
+      ["contact", "contact.html", "Book a Program"],
+      ["gallery", "gallery.html", "Gallery"],
+      ["legal", "legal.html", "Legal"]
     ];
     function message(text, isError = false) {
       status.textContent = text;
@@ -21834,6 +21985,8 @@ var require_app = __commonJS({
       saved = Boolean(existing);
       dirty = false;
       renderEditor();
+      renderPageTabs();
+      pageTabs.hidden = false;
       login.hidden = true;
       workspace.hidden = false;
       signout.hidden = false;
@@ -21868,9 +22021,14 @@ var require_app = __commonJS({
         menuLoaded = false;
         menuPages.replaceChildren();
         menuStatus.textContent = "";
+        pageTabs.hidden = true;
+        pageTabs.replaceChildren();
         fileList.replaceChildren();
         uploadForm.reset();
         fileStatus.textContent = "";
+        pamphletList.replaceChildren();
+        pamphletAdd.reset();
+        pamphletStatus.textContent = "";
         history.replaceState(null, "", location.pathname + location.search);
         showSection();
         workspace.hidden = true;
@@ -21928,16 +22086,189 @@ var require_app = __commonJS({
     }
     function showSection() {
       const section = location.hash;
-      adminHome.hidden = ["#home-editor", "#crew-editor", "#menu-settings", "#file-storage"].includes(section);
+      const isPageEditor = section.startsWith("#page-");
+      adminHome.hidden = ["#home-editor", "#crew-editor", "#menu-settings", "#file-storage", "#pamphlets"].includes(section) || isPageEditor;
       homeEditor.hidden = section !== "#home-editor" && section !== "#crew-editor";
+      pageEditor.hidden = !isPageEditor;
       crewControls.hidden = homeEditor.hidden;
       menuPanel.hidden = section !== "#menu-settings";
       storagePanel.hidden = section !== "#file-storage";
+      pamphletPanel.hidden = section !== "#pamphlets";
+      for (const tab of pageTabs.querySelectorAll(".page-tab")) {
+        tab.classList.toggle("active", tab.hash === section);
+      }
+      if (isPageEditor) openPageEditor(section.slice("#page-".length));
       if (!workspace.hidden && !menuPanel.hidden && !menuLoaded) loadMenu();
       if (!workspace.hidden && !storagePanel.hidden) loadFiles();
+      if (!workspace.hidden && !pamphletPanel.hidden) loadPamphlets();
     }
     window.addEventListener("hashchange", showSection);
     showSection();
+    function renderPageTabs() {
+      pageTabs.replaceChildren();
+      for (const [slug, file, label] of pageOptions) {
+        const tab = element("a", label, "page-tab");
+        tab.href = `#page-${slug}`;
+        tab.dataset.pageSlug = slug;
+        tab.dataset.pageFile = file;
+        pageTabs.append(tab);
+      }
+    }
+    async function openPageEditor(slug) {
+      const option = pageOptions.find(([pageSlug]) => pageSlug === slug);
+      if (!option) return;
+      const [, file, label] = option;
+      currentPageSlug = slug;
+      pageEditorTitle.textContent = `Edit ${label}`;
+      pageEditorStatus.textContent = "Loading page\u2026";
+      pageSave.disabled = true;
+      pagePublish.disabled = true;
+      try {
+        const response = await fetch(`../${file}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load ${file}.`);
+        const document2 = new DOMParser().parseFromString(await response.text(), "text/html");
+        const main = document2.querySelector("main");
+        const originalContent = main ? main.innerHTML : "";
+        const draftResult = await client.from("scalewise_page_draft").select("content").eq("slug", slug).maybeSingle();
+        if (draftResult.error && draftResult.error.code !== "PGRST205") throw draftResult.error;
+        pageEditorHtml.value = draftResult.data?.content || originalContent;
+        pageEditorStatus.textContent = draftResult.data ? "Saved draft loaded." : "Showing the original page content.";
+        pageSave.disabled = false;
+      } catch (error) {
+        pageEditorStatus.textContent = error.message || "Could not load this page.";
+      }
+    }
+    pageEditorHtml.addEventListener("input", () => {
+      if (currentPageSlug) pagePublish.disabled = true;
+    });
+    pageSave.addEventListener("click", async () => {
+      if (!currentPageSlug) return;
+      pageSave.disabled = true;
+      pageEditorStatus.textContent = "Saving draft\u2026";
+      try {
+        const result = await client.from("scalewise_page_draft").upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: "slug" });
+        if (result.error) throw result.error;
+        pagePublish.disabled = false;
+        pageEditorStatus.textContent = "Draft saved. Publish it to update the live page.";
+      } catch (error) {
+        pageEditorStatus.textContent = error.message || "Could not save this draft.";
+      } finally {
+        pageSave.disabled = false;
+      }
+    });
+    pagePublish.addEventListener("click", async () => {
+      if (!currentPageSlug) return;
+      pagePublish.disabled = true;
+      pageEditorStatus.textContent = "Publishing page\u2026";
+      try {
+        const result = await client.from("scalewise_page_published").upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: "slug" });
+        if (result.error) throw result.error;
+        pageEditorStatus.textContent = "Page published.";
+      } catch (error) {
+        pageEditorStatus.textContent = error.message || "Could not publish this page.";
+      }
+    });
+    function pamphletMessage(text, isError = false) {
+      pamphletStatus.textContent = text;
+      pamphletStatus.classList.toggle("error", isError);
+    }
+    async function renderPamphlets() {
+      const items = await pamphlets.list();
+      pamphletList.replaceChildren();
+      if (!items.length) pamphletList.append(element("p", "No guides yet."));
+      for (const item of items) {
+        const card = element("div", void 0, "photo-card");
+        card.dataset.pamphletId = item.id;
+        card.append(element("h3", item.title));
+        card.append(element("p", item.draft_key ? "An uploaded PDF is saved privately." : "Using the original website PDF."));
+        const showLabel = element("label", void 0, "checkbox");
+        const visible = element("input");
+        visible.type = "checkbox";
+        visible.checked = Boolean(item.published && item.published.visible);
+        showLabel.append(visible, document.createTextNode("Show link on Animal Care page"));
+        const uploadLabel = element("label", "Upload replacement PDF");
+        const upload = element("input");
+        upload.type = "file";
+        upload.accept = ".pdf,application/pdf";
+        uploadLabel.append(upload);
+        const actions = element("div", void 0, "actions");
+        for (const [action, label] of [["download", "Download"], ["upload", "Save replacement"], ["publish", "Publish"], ["delete", "Delete"]]) {
+          const button = element("button", label, "button quiet");
+          button.type = "button";
+          button.addEventListener("click", () => handlePamphlet(action, item, upload, visible));
+          actions.append(button);
+        }
+        card.append(showLabel, uploadLabel, actions);
+        pamphletList.append(card);
+      }
+    }
+    async function loadPamphlets() {
+      busy(true);
+      pamphletMessage("Loading guides\u2026");
+      try {
+        await renderPamphlets();
+        pamphletMessage("Choose visibility, then publish to update the website.");
+      } catch (error) {
+        console.error("Pamphlets:", error);
+        pamphletMessage(error.message || "Could not load pamphlets. Run the pamphlet setup in Supabase.", true);
+      } finally {
+        busy(false);
+      }
+    }
+    pamphletAdd.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      busy(true);
+      pamphletMessage("Uploading PDF privately\u2026");
+      try {
+        await pamphlets.add(pamphletAdd.elements.title.value, pamphletAdd.elements.file.files[0]);
+        pamphletAdd.reset();
+        await renderPamphlets();
+        pamphletMessage("PDF added privately. Publish it when ready.");
+      } catch (error) {
+        console.error("Pamphlets:", error);
+        pamphletMessage(error.message || "Could not add PDF.", true);
+      } finally {
+        busy(false);
+      }
+    });
+    async function handlePamphlet(action, item, upload, visible) {
+      if (action === "publish" && upload.files.length) {
+        pamphletMessage("Save the replacement PDF before publishing.", true);
+        return;
+      }
+      if (action === "delete" && !window.confirm('Delete "' + item.title + '" and remove its website link? Original and previously published copies may remain accessible.')) return;
+      if (action === "publish" && !window.confirm('Publish "' + item.title + '" with the selected visibility?')) return;
+      busy(true);
+      pamphletMessage("Working\u2026");
+      try {
+        if (action === "download") {
+          const blob = await pamphlets.download(item);
+          const url = URL.createObjectURL(new Blob([blob], { type: "application/pdf" }));
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = item.title + ".pdf";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 6e4);
+          pamphletMessage("Download started.");
+        } else {
+          if (action === "upload") await pamphlets.upload(item, upload.files[0]);
+          if (action === "publish") await pamphlets.publish(item, visible.checked);
+          if (action === "delete") await pamphlets.remove(item);
+          const selectedVisibility = visible.checked;
+          await renderPamphlets();
+          if (action === "upload") {
+            const card = Array.from(pamphletList.children).find((child) => child.dataset.pamphletId === item.id);
+            if (card) card.querySelector('input[type="checkbox"]').checked = selectedVisibility;
+          }
+          pamphletMessage(action === "upload" ? "Replacement saved privately. Publish it to update the website." : action === "publish" ? "Guide published with the selected visibility." : "Guide and its website link removed.");
+        }
+      } catch (error) {
+        console.error("Pamphlets:", error);
+        pamphletMessage(error.message || "Could not update the guide.", true);
+      } finally {
+        busy(false);
+      }
+    }
     function menuMessage(text, isError = false) {
       menuStatus.textContent = text;
       menuStatus.classList.toggle("error", isError);

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { readHomepage, initialDraft, validateDraft, inspectPhoto, editableCrew } from './home-model.mjs';
 import { createRecordsStorage } from './records-storage.mjs';
+import { createPamphlets } from './pamphlets.mjs';
 
 const PROJECT_URL = 'https://pjnvzwmvngbeoxrorucv.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_-oXkVL8n3FeA-YVqmU6_ug_hCNzs1Q3';
@@ -14,6 +15,7 @@ const signout = document.getElementById('signout');
 const preview = document.getElementById('preview');
 const publish = document.getElementById('publish');
 const files = createRecordsStorage(client);
+const pamphlets = createPamphlets(client, PROJECT_URL);
 const adminHome = document.getElementById('admin-home');
 const homeEditor = document.getElementById('home-editor');
 const crewControls = document.getElementById('crew-controls');
@@ -27,18 +29,46 @@ const storagePanel = document.getElementById('file-storage');
 const uploadForm = document.getElementById('file-upload');
 const fileList = document.getElementById('file-list');
 const fileStatus = document.getElementById('file-status');
+const pamphletPanel = document.getElementById('pamphlets');
+const pamphletList = document.getElementById('pamphlet-list');
+const pamphletStatus = document.getElementById('pamphlet-status');
+const pamphletAdd = document.getElementById('pamphlet-add');
+const pageTabs = document.getElementById('page-tabs');
+const pageEditor = document.getElementById('page-editor');
+const pageEditorTitle = document.getElementById('page-editor-title');
+const pageEditorHtml = document.getElementById('page-editor-html');
+const pageSave = document.getElementById('page-save');
+const pagePublish = document.getElementById('page-publish');
+const pageEditorStatus = document.getElementById('page-editor-status');
 let source;
 let draft;
 let crewManifest;
 let saved = false;
 let dirty = false;
 let menuLoaded = false;
+let currentPageSlug = '';
 
 const menuOptions = [
   ['index.html', 'Home'], ['about.html', 'About Us'], ['programs.html', 'Programs'],
   ['species.html', 'Species'], ['conservation.html', 'Conservation'], ['animal-care.html', 'Animal Care'],
   ['adoption.html', 'Adoptions'], ['faq.html', 'FAQ'],
   ['reviews.html', 'Reviews'], ['safety.html', 'Safety & Policies'], ['contact.html', 'Book a Program'],
+];
+
+const pageOptions = [
+  ['home', 'index.html', 'Home'],
+  ['about', 'about.html', 'About Us'],
+  ['programs', 'programs.html', 'Programs'],
+  ['species', 'species.html', 'Species'],
+  ['conservation', 'conservation.html', 'Conservation'],
+  ['animal-care', 'animal-care.html', 'Animal Care'],
+  ['adoption', 'adoption.html', 'Adoptions'],
+  ['faq', 'faq.html', 'FAQ'],
+  ['reviews', 'reviews.html', 'Reviews'],
+  ['safety', 'safety.html', 'Safety & Policies'],
+  ['contact', 'contact.html', 'Book a Program'],
+  ['gallery', 'gallery.html', 'Gallery'],
+  ['legal', 'legal.html', 'Legal'],
 ];
 
 function message(text, isError = false) {
@@ -277,6 +307,8 @@ async function openWorkspace(session) {
   saved = Boolean(existing);
   dirty = false;
   renderEditor();
+  renderPageTabs();
+  pageTabs.hidden = false;
   login.hidden = true; workspace.hidden = false; signout.hidden = false;
   showSection();
   message(saved ? 'Saved draft loaded. Changes are not published until you select Publish.' : 'Save your first draft to enable preview and publishing.');
@@ -305,7 +337,10 @@ signout.addEventListener('click', async () => {
     if (error) throw error;
     draft = undefined; source = undefined; saved = false; dirty = false;
     menuLoaded = false; menuPages.replaceChildren(); menuStatus.textContent = '';
+    pageTabs.hidden = true;
+    pageTabs.replaceChildren();
     fileList.replaceChildren(); uploadForm.reset(); fileStatus.textContent = '';
+    pamphletList.replaceChildren(); pamphletAdd.reset(); pamphletStatus.textContent = '';
     history.replaceState(null, '', location.pathname + location.search);
     showSection();
     workspace.hidden = true; signout.hidden = true; login.hidden = false;
@@ -356,17 +391,192 @@ async function loadFiles() {
 
 function showSection() {
   const section = location.hash;
-  adminHome.hidden = ['#home-editor', '#crew-editor', '#menu-settings', '#file-storage'].includes(section);
+  const isPageEditor = section.startsWith('#page-');
+  adminHome.hidden = ['#home-editor', '#crew-editor', '#menu-settings', '#file-storage', '#pamphlets'].includes(section) || isPageEditor;
   homeEditor.hidden = section !== '#home-editor' && section !== '#crew-editor';
+  pageEditor.hidden = !isPageEditor;
   crewControls.hidden = homeEditor.hidden;
   menuPanel.hidden = section !== '#menu-settings';
   storagePanel.hidden = section !== '#file-storage';
+  pamphletPanel.hidden = section !== '#pamphlets';
+  for (const tab of pageTabs.querySelectorAll('.page-tab')) {
+    tab.classList.toggle('active', tab.hash === section);
+  }
+  if (isPageEditor) openPageEditor(section.slice('#page-'.length));
   if (!workspace.hidden && !menuPanel.hidden && !menuLoaded) loadMenu();
   if (!workspace.hidden && !storagePanel.hidden) loadFiles();
+  if (!workspace.hidden && !pamphletPanel.hidden) loadPamphlets();
 }
 
 window.addEventListener('hashchange', showSection);
 showSection();
+
+function renderPageTabs() {
+  pageTabs.replaceChildren();
+  for (const [slug, file, label] of pageOptions) {
+    const tab = element('a', label, 'page-tab');
+    tab.href = `#page-${slug}`;
+    tab.dataset.pageSlug = slug;
+    tab.dataset.pageFile = file;
+    pageTabs.append(tab);
+  }
+}
+
+async function openPageEditor(slug) {
+  const option = pageOptions.find(([pageSlug]) => pageSlug === slug);
+  if (!option) return;
+  const [, file, label] = option;
+  currentPageSlug = slug;
+  pageEditorTitle.textContent = `Edit ${label}`;
+  pageEditorStatus.textContent = 'Loading page…';
+  pageSave.disabled = true;
+  pagePublish.disabled = true;
+  try {
+    const response = await fetch(`../${file}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Could not load ${file}.`);
+    const document = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const main = document.querySelector('main');
+    const originalContent = main ? main.innerHTML : '';
+
+    const draftResult = await client
+      .from('scalewise_page_draft')
+      .select('content')
+      .eq('slug', slug)
+      .maybeSingle();
+    if (draftResult.error && draftResult.error.code !== 'PGRST205') throw draftResult.error;
+
+    pageEditorHtml.value = draftResult.data?.content || originalContent;
+    pageEditorStatus.textContent = draftResult.data ? 'Saved draft loaded.' : 'Showing the original page content.';
+    pageSave.disabled = false;
+  } catch (error) {
+    pageEditorStatus.textContent = error.message || 'Could not load this page.';
+  }
+}
+
+pageEditorHtml.addEventListener('input', () => {
+  if (currentPageSlug) pagePublish.disabled = true;
+});
+
+pageSave.addEventListener('click', async () => {
+  if (!currentPageSlug) return;
+  pageSave.disabled = true;
+  pageEditorStatus.textContent = 'Saving draft…';
+  try {
+    const result = await client
+      .from('scalewise_page_draft')
+      .upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: 'slug' });
+    if (result.error) throw result.error;
+    pagePublish.disabled = false;
+    pageEditorStatus.textContent = 'Draft saved. Publish it to update the live page.';
+  } catch (error) {
+    pageEditorStatus.textContent = error.message || 'Could not save this draft.';
+  } finally {
+    pageSave.disabled = false;
+  }
+});
+
+pagePublish.addEventListener('click', async () => {
+  if (!currentPageSlug) return;
+  pagePublish.disabled = true;
+  pageEditorStatus.textContent = 'Publishing page…';
+  try {
+    const result = await client
+      .from('scalewise_page_published')
+      .upsert({ slug: currentPageSlug, content: pageEditorHtml.value }, { onConflict: 'slug' });
+    if (result.error) throw result.error;
+    pageEditorStatus.textContent = 'Page published.';
+  } catch (error) {
+    pageEditorStatus.textContent = error.message || 'Could not publish this page.';
+  }
+});
+
+function pamphletMessage(text, isError = false) {
+  pamphletStatus.textContent = text;
+  pamphletStatus.classList.toggle('error', isError);
+}
+
+async function renderPamphlets() {
+    const items = await pamphlets.list();
+    pamphletList.replaceChildren();
+    if (!items.length) pamphletList.append(element('p', 'No guides yet.'));
+    for (const item of items) {
+      const card = element('div', undefined, 'photo-card');
+      card.dataset.pamphletId = item.id;
+      card.append(element('h3', item.title));
+      card.append(element('p', item.draft_key ? 'An uploaded PDF is saved privately.' : 'Using the original website PDF.'));
+      const showLabel = element('label', undefined, 'checkbox');
+      const visible = element('input');
+      visible.type = 'checkbox'; visible.checked = Boolean(item.published && item.published.visible);
+      showLabel.append(visible, document.createTextNode('Show link on Animal Care page'));
+      const uploadLabel = element('label', 'Upload replacement PDF');
+      const upload = element('input');
+      upload.type = 'file'; upload.accept = '.pdf,application/pdf';
+      uploadLabel.append(upload);
+      const actions = element('div', undefined, 'actions');
+      for (const [action, label] of [['download', 'Download'], ['upload', 'Save replacement'], ['publish', 'Publish'], ['delete', 'Delete']]) {
+        const button = element('button', label, 'button quiet');
+        button.type = 'button';
+        button.addEventListener('click', () => handlePamphlet(action, item, upload, visible));
+        actions.append(button);
+      }
+      card.append(showLabel, uploadLabel, actions);
+      pamphletList.append(card);
+    }
+}
+
+async function loadPamphlets() {
+  busy(true); pamphletMessage('Loading guides…');
+  try {
+    await renderPamphlets();
+    pamphletMessage('Choose visibility, then publish to update the website.');
+  } catch (error) {
+    console.error('Pamphlets:', error);
+    pamphletMessage(error.message || 'Could not load pamphlets. Run the pamphlet setup in Supabase.', true);
+  } finally { busy(false); }
+}
+
+pamphletAdd.addEventListener('submit', async event => {
+  event.preventDefault();
+  busy(true); pamphletMessage('Uploading PDF privately…');
+  try {
+    await pamphlets.add(pamphletAdd.elements.title.value, pamphletAdd.elements.file.files[0]);
+    pamphletAdd.reset(); await renderPamphlets(); pamphletMessage('PDF added privately. Publish it when ready.');
+  } catch (error) { console.error('Pamphlets:', error); pamphletMessage(error.message || 'Could not add PDF.', true); }
+  finally { busy(false); }
+});
+
+async function handlePamphlet(action, item, upload, visible) {
+  if (action === 'publish' && upload.files.length) {
+    pamphletMessage('Save the replacement PDF before publishing.', true);
+    return;
+  }
+  if (action === 'delete' && !window.confirm('Delete "' + item.title + '" and remove its website link? Original and previously published copies may remain accessible.')) return;
+  if (action === 'publish' && !window.confirm('Publish "' + item.title + '" with the selected visibility?')) return;
+  busy(true); pamphletMessage('Working…');
+  try {
+    if (action === 'download') {
+      const blob = await pamphlets.download(item);
+      const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = item.title + '.pdf'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      pamphletMessage('Download started.');
+    } else {
+      if (action === 'upload') await pamphlets.upload(item, upload.files[0]);
+      if (action === 'publish') await pamphlets.publish(item, visible.checked);
+      if (action === 'delete') await pamphlets.remove(item);
+      const selectedVisibility = visible.checked;
+      await renderPamphlets();
+      if (action === 'upload') {
+        const card = Array.from(pamphletList.children).find(child => child.dataset.pamphletId === item.id);
+        if (card) card.querySelector('input[type="checkbox"]').checked = selectedVisibility;
+      }
+      pamphletMessage(action === 'upload' ? 'Replacement saved privately. Publish it to update the website.' :
+        action === 'publish' ? 'Guide published with the selected visibility.' : 'Guide and its website link removed.');
+    }
+  } catch (error) { console.error('Pamphlets:', error); pamphletMessage(error.message || 'Could not update the guide.', true); }
+  finally { busy(false); }
+}
 
 function menuMessage(text, isError = false) {
   menuStatus.textContent = text;

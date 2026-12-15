@@ -128,4 +128,40 @@ document.addEventListener('DOMContentLoaded', function () {
   wireWeb3Form('booking-form', 'booking-confirmation', 'booking-error');
   wireWeb3Form('review-form', 'review-confirmation', 'review-error');
   wireWeb3Form('adoption-form', 'adoption-confirmation', 'adoption-error');
+
+  var pageMap = {
+    'index.html': 'home',
+    'about.html': 'about',
+    'programs.html': 'programs',
+    'species.html': 'species',
+    'conservation.html': 'conservation',
+    'animal-care.html': 'animal-care',
+    'adoption.html': 'adoption',
+    'faq.html': 'faq',
+    'reviews.html': 'reviews',
+    'safety.html': 'safety',
+    'contact.html': 'contact',
+    'gallery.html': 'gallery',
+    'legal.html': 'legal'
+  };
+  var pageName = window.location.pathname.split('/').pop() || 'index.html';
+  var pageSlug = pageMap[pageName];
+  var main = document.querySelector('main');
+
+  if (pageSlug && main) {
+    fetch('https://pjnvzwmvngbeoxrorucv.supabase.co/rest/v1/scalewise_page_published?slug=eq.' +
+      encodeURIComponent(pageSlug) + '&select=content', {
+      cache: 'no-store',
+      headers: { apikey: 'sb_publishable_-oXkVL8n3FeA-YVqmU6_ug_hCNzs1Q3' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Could not load published page content.');
+      return response.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length === 1 && typeof rows[0].content === 'string') {
+        main.innerHTML = rows[0].content;
+      }
+    }).catch(function (error) {
+      console.error('Could not apply published page content:', error);
+    });
+  }
 });

@@ -16,6 +16,7 @@
       <a class="brand" href="../index.html"><img src="../images/logo.png" alt=""><span><b>ScaleWise</b><small>EDUCATION / WEBSITE ADMIN</small></span></a>
       <button id="signout" class="button quiet" type="button" hidden>Sign out</button>
     </header>
+    <nav id="page-tabs" class="page-tabs" aria-label="Website page editors" hidden></nav>
     <main>
       <section id="login" class="panel login-panel" hidden>
         <div class="eyebrow">PRIVATE ACCESS</div>
@@ -34,10 +35,23 @@
             <a class="panel choice" href="#home-editor"><h2>Edit homepage</h2><p>Change text and photos on your homepage.</p><span>Open editor →</span></a>
             <a class="panel choice" href="#crew-editor"><h2>Manage the crew</h2><p>Add animals and update your crew.</p><span>Open crew →</span></a>
             <a class="panel choice" href="#menu-settings"><h2>Show or hide pages</h2><p>Choose which pages appear in the menu.</p><span>Manage menu →</span></a>
+            <a class="panel choice" href="#pamphlets"><h2>Care guide PDFs</h2><p>Upload, publish, and manage pamphlets.</p><span>Manage PDFs →</span></a>
             <a class="panel choice" href="#file-storage"><h2>Private files</h2><p>Upload and manage your private files.</p><span>Open files →</span></a>
           </div>
           <a class="button quiet" href="../index.html">View website</a>
         </div>
+        <section id="page-editor" hidden>
+          <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1 id="page-editor-title">Edit page</h1></div></div>
+          <div class="panel">
+            <p>Edit the page content as HTML. Save a draft first, then publish it to the live page.</p>
+            <textarea id="page-editor-html" class="tall" rows="24"></textarea>
+            <div class="actions" style="margin-top:12px;">
+              <button id="page-save" class="button" type="button">Save draft</button>
+              <button id="page-publish" class="button primary" type="button" disabled>Publish draft</button>
+            </div>
+            <p id="page-editor-status" role="status"></p>
+          </div>
+        </section>
         <section id="home-editor" hidden>
         <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Edit homepage</h1></div></div>
         <p>Make your changes, save a draft, then preview or publish it.</p>
@@ -109,6 +123,20 @@
           </form>
           <p id="file-status" role="status" aria-live="polite"></p>
           <div id="file-list"></div>
+          </div>
+        </section>
+        <section id="pamphlets" hidden>
+          <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Care guide PDFs</h1></div></div>
+          <div class="panel">
+            <p>Edit in Canva, export as a PDF, then upload it here. Publishing makes the PDF public and applies the chosen link visibility, even when the link is hidden.</p>
+            <p>Original website files and previously published PDFs may remain accessible by direct link after removal.</p>
+            <form id="pamphlet-add" class="form-stack">
+              <label>New guide title<input name="title" maxlength="200" required></label>
+              <label>PDF (up to 50 MB)<input type="file" name="file" accept=".pdf,application/pdf" required></label>
+              <div><button class="button" type="submit">Add PDF privately</button></div>
+            </form>
+            <p id="pamphlet-status" role="status" aria-live="polite"></p>
+            <div id="pamphlet-list" class="form-stack"></div>
           </div>
         </section>
       </section>

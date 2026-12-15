@@ -55,6 +55,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  var programSelect = document.getElementById('program');
+  var reptileDetails = document.getElementById('reptile-husbandry-details');
+  var reptileCareType = document.getElementById('reptile-care-type');
+  var reptileSpeciesField = document.getElementById('reptile-species-field');
+  var reptileSpecies = document.getElementById('reptile-species');
+
+  function updateReptileFields() {
+    if (!programSelect || !reptileDetails || !reptileCareType || !reptileSpeciesField || !reptileSpecies) return;
+    var isHusbandry = programSelect.value === 'Reptile Husbandry';
+    reptileDetails.hidden = !isHusbandry;
+    reptileCareType.required = isHusbandry;
+    var needsSpecies = isHusbandry && reptileCareType.value === 'Specific species';
+    reptileSpeciesField.hidden = !needsSpecies;
+    reptileSpecies.required = needsSpecies;
+  }
+
+  if (programSelect) {
+    programSelect.addEventListener('change', updateReptileFields);
+    if (reptileCareType) reptileCareType.addEventListener('change', updateReptileFields);
+    programSelect.closest('form').addEventListener('reset', function () {
+      setTimeout(updateReptileFields, 0);
+    });
+    updateReptileFields();
+  }
+
   // Web3Forms submission handler — reused for the booking form and the review form
   function wireWeb3Form(formId, confirmationId, errorId) {
     var form = document.getElementById(formId);

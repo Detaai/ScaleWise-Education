@@ -101,9 +101,27 @@ Have a question before booking? You’re welcome to contact us anytime. We’re 
             <option value="Reptiles Native to Mohave County">Reptiles Native to Mohave County</option>
           </select>
         </div>
+        <div id="reptile-husbandry-details" style="margin-bottom:16px; padding:16px; border:1px solid #dfe5d9; border-radius:8px;" hidden>
+          <label for="reptile-care-type"><strong>Reptile Husbandry Topic *</strong></label><br>
+          <select id="reptile-care-type" name="reptile-care-type" style="width:100%; padding:10px; margin-top:6px;">
+            <option value="">[Select an option]</option>
+            <option value="General care">General care</option>
+            <option value="Specific species">Specific species</option>
+          </select>
+          <div id="reptile-species-field" style="margin-top:12px;" hidden>
+            <label for="reptile-species"><strong>Reptile Species *</strong></label><br>
+            <input type="text" id="reptile-species" name="reptile-species" placeholder="Enter the species" style="width:100%; padding:10px; margin-top:6px;">
+          </div>
+        </div>
         <div style="margin-bottom:16px;">
           <label for="message"><strong>Message</strong></label><br>
           <textarea id="message" name="message" rows="4" style="width:100%; padding:10px; margin-top:6px;"></textarea>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label for="payment-acknowledgment" style="display:flex; gap:8px; align-items:flex-start;">
+            <input type="checkbox" id="payment-acknowledgment" name="payment-acknowledgment" value="I understand the price and will pay upon arrival" required style="width:auto; margin-top:3px;">
+            <span><strong>Payment acknowledgment *</strong><br>I understand the price shown for this program and will pay upon my arrival. If I do not pay upon arrival, the service will be canceled without pay.</span>
+          </label>
         </div>
         <button type="submit" class="btn btn-primary">Submit Request</button>
       </form>

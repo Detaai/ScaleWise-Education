@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { readHomepage, initialDraft, validateDraft, inspectPhoto, editableCrew } from './home-model.mjs';
+import { readHomepage, initialDraft, validateDraft, inspectPhoto, editableCrew, editableSpecies } from './home-model.mjs';
 import { createRecordsStorage } from './records-storage.mjs';
 import { createPamphlets } from './pamphlets.mjs';
 import PageModel from '../js/page-model.js';
@@ -21,6 +21,8 @@ const adminHome = document.getElementById('admin-home');
 const homeEditor = document.getElementById('home-editor');
 const crewControls = document.getElementById('crew-controls');
 const crewAdditions = document.getElementById('crew-additions');
+const speciesControls = document.getElementById('species-controls');
+const speciesCards = document.getElementById('species-cards');
 const menuPanel = document.getElementById('menu-settings');
 const menuForm = document.getElementById('menu-form');
 const menuPages = document.getElementById('menu-pages');
@@ -127,6 +129,9 @@ function renderEditor() {
   groups.replaceChildren();
   photoFields.replaceChildren();
   const crew = editableCrew(draft, source, crewManifest);
+  speciesControls.hidden = false;
+  speciesCards.replaceChildren();
+  editableSpecies(draft).forEach(addSpeciesCard);
   document.getElementById('crew-layout').value = crew.layout || 'grid';
   document.getElementById('crew-columns').value = String(crew.columns === undefined ? 2 : crew.columns);
   document.getElementById('crew-rotation').value = String(crew.rotation_seconds === undefined ? 0 : crew.rotation_seconds);
@@ -136,7 +141,7 @@ function renderEditor() {
   const sections = new Map();
   Object.entries(source.fields).forEach(([key, field]) => {
     const group = groupLabel(key);
-    if (/^crew_[12]_(name|description)$/.test(key)) return;
+    if (/^crew_[12]_(name|description)$/.test(key) || /^species_[123]_(heading|text)$/.test(key)) return;
     if (!sections.has(group)) {
       const details = element('details', undefined, 'panel');
       details.append(element('summary', group));
@@ -188,13 +193,48 @@ function renderEditor() {
 function updateCrewLayoutAvailability() {
   const count = crewAdditions.querySelectorAll('.crew-visible:checked').length;
   const layout = document.getElementById('crew-layout');
-  const locked = count <= 2;
+  const locked = count < 2;
   layout.querySelector('[value="carousel"]').disabled = locked;
   if (locked) layout.value = 'grid';
   document.getElementById('crew-layout-help').textContent = locked
-    ? 'Roundabout is locked. At least 3 animals must be set to show.'
-    : 'Roundabout is available. At least 3 animals are set to show.';
+    ? 'Roundabout is locked. At least 2 animals must be set to show.'
+    : 'Roundabout is available for the animals currently set to show.';
 }
+
+function addSpeciesCard(species = null) {
+  const card = element('div', undefined, 'photo-card');
+  const headingLabel = element('label', 'Heading');
+  const heading = element('input');
+  heading.className = 'species-heading';
+  heading.maxLength = 200;
+  heading.required = true;
+  heading.value = species ? species.heading : '';
+  headingLabel.append(heading);
+  const textLabel = element('label', 'Description');
+  const text = element('textarea');
+  text.className = 'species-text';
+  text.maxLength = 1000;
+  text.required = true;
+  text.rows = 4;
+  text.value = species ? species.text : '';
+  textLabel.append(text);
+  const visibleLabel = element('label', undefined, 'checkbox');
+  const visible = element('input');
+  visible.type = 'checkbox';
+  visible.className = 'species-visible';
+  visible.checked = species ? species.visible : true;
+  visibleLabel.append(visible, document.createTextNode('Show on website'));
+  const remove = element('button', 'Remove card', 'button quiet');
+  remove.type = 'button';
+  remove.addEventListener('click', () => { card.remove(); markDirty(); });
+  card.append(headingLabel, textLabel, visibleLabel, remove);
+  speciesCards.append(card);
+}
+
+document.getElementById('species-add').addEventListener('click', () => {
+  addSpeciesCard();
+  markDirty();
+});
 
 function addCrewPhotos(card, photos) {
   const list = element('div', undefined, 'crew-photo-list');
@@ -817,7 +857,8 @@ editor.addEventListener('submit', async event => {
     const updated = { fields: {}, photos: {} };
     const uploads = [];
     for (const key of Object.keys(source.fields)) {
-      updated.fields[key] = /^crew_[12]_(name|description)$/.test(key) ? draft.fields[key] : form.get('field_' + key);
+      updated.fields[key] = /^(crew_[12]_(name|description)|species_[123]_(heading|text))$/.test(key)
+        ? draft.fields[key] : form.get('field_' + key);
     }
     for (const key of Object.keys(source.photos)) {
       if (/^crew_[12]$/.test(key)) { updated.photos[key] = { ...draft.photos[key] }; continue; }
@@ -834,6 +875,11 @@ editor.addEventListener('submit', async event => {
       carousel_seconds: Number(document.getElementById('crew-carousel-rotation').value),
       animals: [],
     };
+    updated.species = Array.from(speciesCards.children, card => ({
+      heading: card.querySelector('.species-heading').value,
+      text: card.querySelector('.species-text').value,
+      visible: card.querySelector('.species-visible').checked,
+    }));
     async function collectExtraPhotos(card, alt) {
       const extra = Array.from(card.querySelector('.crew-photo-list').children, item => ({
         ...item.crewPhoto, alt: item.querySelector('.crew-photo-alt').value,
@@ -925,6 +971,7 @@ preview.addEventListener('click', async () => {
       content.photos[key] = photo.key ? await previewPhoto(photo) : { url: null, alt: photo.alt };
     }
     content.crew = await convertCrew(current, previewPhoto);
+    content.species = editableSpecies(current);
     popup.sessionStorage.clear();
     popup.sessionStorage.setItem('scalewise-home-preview', JSON.stringify(content));
     popup.opener = null;
@@ -946,6 +993,7 @@ publish.addEventListener('click', async () => {
       content.photos[key] = photo.key ? await publishPhoto(photo) : { url: null, alt: photo.alt };
     }
     content.crew = await convertCrew(current, publishPhoto);
+    content.species = editableSpecies(current);
     const result = await client.from('scalewise_homepage_published').upsert({ id: 1, content }, { onConflict: 'id' });
     if (result.error) throw result.error;
     message('The saved homepage draft is published.');

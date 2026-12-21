@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync(path.join(__dirname, '..', 'js', 'homepage-content.js'), 'utf8');
 
-async function load(content, preview = false, webPreview = false) {
+async function load(content, preview = false, webPreview = false, crewGrid = true, speciesGrid = null) {
   const field = {
     textContent: 'Original',
     getAttribute(name) { return name === 'data-home-field' ? 'heading' : null; },
@@ -33,7 +33,11 @@ async function load(content, preview = false, webPreview = false) {
   const document = {
     body: { hasAttribute: () => preview, prepend: element => alerts.push(element) },
     querySelectorAll: selector => selector === '[data-home-field]' ? [field] : [photo],
-    querySelector: selector => selector === '.test-crew-grid' ? grid : null,
+    querySelector: selector => {
+      if (selector === '.test-crew-grid') return crewGrid ? grid : null;
+      if (selector === '.test-species-grid') return speciesGrid;
+      return null;
+    },
     createElement: () => ({ setAttribute() {}, style: {}, append(...children) { this.children = children; } }),
   };
   vm.runInNewContext(script, {
@@ -143,4 +147,44 @@ test('unified crew replaces all original cards and supports removal, hiding, and
   const invalid = await load({ ...base, crew: { animals: [{ ...animal, photo: { url: '../photo.png', alt: 'Bad' } }] } });
   assert.equal(invalid.cleared, false);
   assert.equal(invalid.errors.length, 1);
+});
+
+test('published crew is exposed without requiring hardcoded homepage cards', async () => {
+  const base = { fields: { heading: 'New' }, photos: { photo: { url: null, alt: 'Photo' } } };
+  const animals = [
+    { name: 'One', description: 'the first', visible: true,
+      photo: { url: 'images/round-about/Animal 1/one.png', alt: 'One' } },
+    { name: 'Hidden', description: 'the hidden', visible: false,
+      photo: { url: 'images/round-about/Animal 2/hidden.png', alt: 'Hidden' } },
+    { name: 'Three', description: 'the third', visible: true,
+      photo: { url: 'images/round-about/Animal 3/three.png', alt: 'Three' } },
+  ];
+  const page = await load({ ...base, crew: { animals } }, false, false, false);
+
+  assert.deepEqual(page.errors, []);
+  assert.deepEqual(page.window.scalewiseCrewAnimals.map(animal => animal.name), [
+    'One the first',
+    'Three the third',
+  ]);
+});
+
+test('published species cards add and hide cards including coming soon', async () => {
+  const base = { fields: { heading: 'New' }, photos: { photo: { url: null, alt: 'Photo' } } };
+  const additions = [];
+  let cleared = false;
+  const speciesGrid = {
+    replaceChildren() { cleared = true; additions.length = 0; },
+    append(card) { additions.push(card); },
+  };
+  const page = await load({
+    ...base,
+    species: [
+      { heading: 'Snake', text: 'First', visible: true },
+      { heading: 'More Animals Coming Soon!', text: 'Later', visible: false },
+      { heading: 'Tortoise', text: 'Third', visible: true },
+    ],
+  }, false, false, false, speciesGrid);
+  assert.deepEqual(page.errors, []);
+  assert.equal(cleared, true);
+  assert.deepEqual(additions.map(card => card.children[0].textContent), ['Snake', 'Tortoise']);
 });

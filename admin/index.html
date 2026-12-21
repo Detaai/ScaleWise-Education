@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
   <title>ScaleWise Admin</title>
   <link rel="icon" href="../images/logo.png">
   <link rel="stylesheet" href="admin.css">
-  <script type="module" src="admin-bundle.js"></script>
+  <script type="module" src="admin-bundle.js?v=20261221-species"></script>
 </head>
 <body>
   <div class="frame">
@@ -58,6 +60,12 @@
         <div class="heading"><div><a class="back-link" href="#">← Back to admin</a><h1>Edit homepage</h1></div></div>
         <p>Make your changes, save a draft, then preview or publish it.</p>
         <form id="editor" class="form-stack">
+          <div id="species-controls" class="panel" hidden>
+            <h2>Species cards</h2>
+            <p>Add, edit, remove, or hide individual cards. Hidden cards remain saved but are not shown on the website.</p>
+            <div id="species-cards" class="photo-grid"></div>
+            <button id="species-add" class="button" type="button">Add a species card</button>
+          </div>
           <div id="crew-controls" class="panel" hidden>
             <h2>Crew layout and photo rotation</h2>
             <label>How to display the crew
@@ -66,7 +74,7 @@
                 <option value="carousel">Roundabout</option>
               </select>
             </label>
-            <p id="crew-layout-help" role="status">Roundabout requires at least 3 animals set to show.</p>
+            <p id="crew-layout-help" role="status">Roundabout requires at least 2 animals set to show.</p>
             <p>The roundabout has previous, next, and pause buttons when more animals are available.</p>
             <label>Change animals in the roundabout every (seconds; 0 turns automatic movement off)
               <input id="crew-carousel-rotation" type="number" min="0" max="2147483" step="1" required>

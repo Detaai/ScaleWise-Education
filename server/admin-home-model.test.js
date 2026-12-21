@@ -16,6 +16,28 @@ test('homepage drafts preserve defaults and reject invalid fields or photo keys'
   assert.doesNotThrow(() => validateDraft({ ...draft, photos: { hero: { key: 'a'.repeat(40) + '.jpg', alt: 'Hero' } } }, source));
 });
 
+test('legacy species cards migrate to an editable list and visibility is validated', async () => {
+  const { initialDraft, editableSpecies, validateDraft } = await import('../admin/home-model.mjs');
+  const speciesSource = {
+    ...source,
+    fields: {
+      ...source.fields,
+      species_1_heading: { value: 'Snake' }, species_1_text: { value: 'First' },
+      species_2_heading: { value: 'Lizard' }, species_2_text: { value: 'Second' },
+      species_3_heading: { value: 'More Animals Coming Soon!' }, species_3_text: { value: 'More later' },
+    },
+  };
+  const draft = initialDraft(speciesSource);
+  const species = editableSpecies(draft);
+  assert.equal(species.length, 3);
+  assert.equal(species[2].visible, true);
+  species[2].visible = false;
+  species.push({ heading: 'Tortoise', text: 'Another animal', visible: true });
+  draft.species = species;
+  assert.doesNotThrow(() => validateDraft(draft, speciesSource));
+  assert.throws(() => validateDraft({ ...draft, species: [{ ...species[0], visible: undefined }] }, speciesSource), /visibility/);
+});
+
 test('crew drafts accept existing and new animals and reject missing photos', async () => {
   const { initialDraft, validateDraft } = await import('../admin/home-model.mjs');
   const draft = initialDraft(source);

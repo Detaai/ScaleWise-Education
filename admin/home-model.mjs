@@ -26,6 +26,15 @@ export function editableCrew(draft, source, manifest) {
   return { ...settings, animals };
 }
 
+export function editableSpecies(draft) {
+  if (Array.isArray(draft.species)) return draft.species;
+  return [1, 2, 3].map(index => ({
+    heading: draft.fields['species_' + index + '_heading'],
+    text: draft.fields['species_' + index + '_text'],
+    visible: true,
+  }));
+}
+
 export function readHomepage(document) {
   const fields = Object.create(null);
   const photos = Object.create(null);
@@ -80,6 +89,18 @@ export function validateDraft(draft, source) {
         photo.path !== undefined ||
         (photo.key !== null && (typeof photo.key !== 'string' || !photoKey.test(photo.key)))) {
       throw new Error('The saved homepage photo information is invalid.');
+    }
+  }
+  if (draft.species !== undefined) {
+    if (!Array.isArray(draft.species) || draft.species.length > 50) {
+      throw new Error('The saved species card information is invalid.');
+    }
+    for (const card of draft.species) {
+      if (!card || typeof card.heading !== 'string' || !card.heading.trim() || card.heading.length > 200 ||
+          typeof card.text !== 'string' || !card.text.trim() || card.text.length > 1000 ||
+          typeof card.visible !== 'boolean') {
+        throw new Error('Each species card needs a heading, description, and visibility setting.');
+      }
     }
   }
   if (draft.crew !== undefined) {

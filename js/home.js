@@ -102,18 +102,33 @@
   var rotateSeconds = parseFloat(grid.dataset.rotateSeconds) || 0;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  fetch(grid.dataset.manifest)
+  Promise.resolve(window.scalewiseHomepageReady)
+    .then(function () {
+      return fetch(grid.dataset.manifest);
+    })
     .then(function (response) {
       if (!response.ok) throw new Error('Could not load the animal image manifest.');
       return response.json();
     })
     .then(function (manifest) {
       var animalImages = {};
-      Object.keys(manifest.animals || {}).forEach(function (animal) {
-        if (manifest.animals[animal].length) animalImages[animal] = manifest.animals[animal];
-      });
+      if (Array.isArray(window.scalewiseCrewAnimals)) {
+        window.scalewiseCrewAnimals.forEach(function (animal, index) {
+          var photos = (animal.photos || []).map(function (photo) {
+            return typeof photo === 'string' ? photo : photo && photo.url;
+          }).filter(Boolean);
+          if (photos.length) animalImages[animal.name || 'Animal ' + (index + 1)] = photos;
+        });
+      } else {
+        Object.keys(manifest.animals || {}).forEach(function (animal) {
+          if (manifest.animals[animal].length) animalImages[animal] = manifest.animals[animal];
+        });
+      }
       var animals = Object.keys(animalImages);
-      if (!animals.length) return;
+      if (!animals.length) {
+        Array.from(slots).forEach(function (slot) { slot.hidden = true; });
+        return;
+      }
       var activeSlots = Array.from(slots).slice(0, animals.length);
       Array.from(slots).forEach(function (slot, index) {
         slot.hidden = index >= activeSlots.length;

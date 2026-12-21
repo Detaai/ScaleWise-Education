@@ -47,6 +47,16 @@
       var crewGrid;
       var originalCrew;
       var unifiedCrew = false;
+      var speciesGrid = document.querySelector('.test-species-grid');
+      if (content.species !== undefined) {
+        if (!Array.isArray(content.species) ||
+            content.species.some(function (card) {
+              return !card || typeof card.heading !== 'string' || !card.heading.trim() ||
+                typeof card.text !== 'string' || !card.text.trim() || typeof card.visible !== 'boolean';
+            })) {
+          throw new Error('Published species cards are invalid.');
+        }
+      }
       if (content.crew !== undefined) {
         var crew = content.crew;
         unifiedCrew = crew && Object.prototype.hasOwnProperty.call(crew, 'animals');
@@ -54,7 +64,7 @@
         originalCrew = crewGrid && crewGrid.querySelectorAll('.test-crew-card');
         if (!crew || (unifiedCrew ? !Array.isArray(crew.animals) : (!Array.isArray(crew.originals) || crew.originals.length !== 2 ||
             crew.originals.some(function (value) { return typeof value !== 'boolean'; }) ||
-            !Array.isArray(crew.additions))) || !originalCrew || originalCrew.length !== 2 ||
+            !Array.isArray(crew.additions))) || (crewGrid && (!originalCrew || originalCrew.length !== 2)) ||
             (crew.layout !== undefined && crew.layout !== 'grid' && crew.layout !== 'carousel') ||
             (crew.columns !== undefined && (!Number.isInteger(crew.columns) || crew.columns < 1 || crew.columns > 4)) ||
             (crew.carousel_seconds !== undefined && (!Number.isInteger(crew.carousel_seconds) || crew.carousel_seconds < 0 || crew.carousel_seconds > 2147483)) ||
@@ -91,6 +101,16 @@
           validateCrewPhoto(animal.photo);
           (animal.extra_photos || []).forEach(validateCrewPhoto);
         });
+        if (unifiedCrew) {
+          window.scalewiseCrewAnimals = crew.animals.filter(function (animal) {
+            return animal.visible;
+          }).map(function (animal) {
+            return {
+              name: animal.name + ' ' + animal.description,
+              photos: [animal.photo].concat(animal.extra_photos || []),
+            };
+          });
+        }
       }
       fields.forEach(function (element) {
         element.textContent = content.fields[element.getAttribute('data-home-field')];
@@ -107,6 +127,20 @@
           element.setAttribute('data-home-override', 'true');
         }
       });
+      if (speciesGrid && Array.isArray(content.species)) {
+        speciesGrid.replaceChildren();
+        content.species.forEach(function (species) {
+          if (!species.visible) return;
+          var card = document.createElement('article');
+          card.className = 'test-species-card';
+          var heading = document.createElement('h3');
+          heading.textContent = species.heading;
+          var text = document.createElement('p');
+          text.textContent = species.text;
+          card.append(heading, text);
+          speciesGrid.append(card);
+        });
+      }
       if (crewGrid) {
         crewGrid.style.setProperty('--crew-columns', crew.columns === undefined ? 2 : crew.columns);
         window.scalewiseCrewLayout = crew.layout || 'grid';

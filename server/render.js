@@ -191,7 +191,7 @@ ${sectionsHtml}
 </footer>
 
 <script src="js/script.js"></script>
-${page.slug === 'home' ? '<script src="js/home.js"></script>' : ''}
+${page.slug === 'home' ? '<script src="js/home.js"></script>\n<script src="js/crew-carousel.js"></script>' : ''}
 </body>
 </html>
 `;

@@ -27,6 +27,7 @@ test('public pages render with navigation and migrated content', () => {
   assert.match(html, /href="css\/site-theme\.css"/);
   assert.match(html, /href="css\/home\.css"/);
   assert.match(html, /src="js\/home\.js"/);
+  assert.match(html, /src="js\/crew-carousel\.js"/);
   assert.doesNotMatch(html, /href="gallery\.html"/);
 });
 
@@ -37,6 +38,7 @@ test('interior pages receive the shared theme without home-only styling', () => 
   assert.match(html, /href="css\/site-theme\.css"/);
   assert.doesNotMatch(html, /href="css\/home\.css"/);
   assert.doesNotMatch(html, /src="js\/home\.js"/);
+  assert.doesNotMatch(html, /src="js\/crew-carousel\.js"/);
 });
 
 test('the page builder exposes supported section types', () => {

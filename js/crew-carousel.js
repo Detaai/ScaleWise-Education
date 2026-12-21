@@ -6,7 +6,7 @@
     var cards = Array.from(grid.querySelectorAll('.test-crew-card')).filter(function (card) {
       return !card.hidden;
     });
-    if (cards.length <= 2) return;
+    if (cards.length < 2) return;
 
     grid.classList.add('crew-carousel');
     var controls = document.createElement('div');

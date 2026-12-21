@@ -62,13 +62,22 @@ test('roundabout moves automatically and supports manual and pause controls', as
   assert.equal(page.cards[1].hidden, false);
 });
 
-test('roundabout stays locked with two or fewer visible animals', async () => {
-  for (const hidden of [[1], [0, 1], [0, 1, 2]]) {
+test('roundabout stays locked when fewer than two animals are visible', async () => {
+  for (const hidden of [[0, 1], [0, 1, 2]]) {
     const page = await load({ hidden });
     assert.equal(page.timer, undefined);
     assert.equal(page.buttons.length, 0);
     assert.deepEqual(page.cards.map(card => card.hidden), [0, 1, 2].map(index => hidden.includes(index)));
   }
+});
+
+test('two live animals use the carousel instead of assuming a fixed minimum', async () => {
+  const page = await load({ hidden: [2] });
+  assert.equal(page.delay, 5000);
+  assert.equal(page.buttons.length, 3);
+  assert.deepEqual(page.cards.map(card => card.hidden), [false, true, true]);
+  page.timer();
+  assert.deepEqual(page.cards.map(card => card.hidden), [true, false, true]);
 });
 
 test('roundabout timer is editable and zero keeps manual controls without automatic movement', async () => {

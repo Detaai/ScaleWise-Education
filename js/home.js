@@ -114,6 +114,10 @@
       });
       var animals = Object.keys(animalImages);
       if (!animals.length) return;
+      var activeSlots = Array.from(slots).slice(0, animals.length);
+      Array.from(slots).forEach(function (slot, index) {
+        slot.hidden = index >= activeSlots.length;
+      });
       var unused = {};
       var animalRound = [];
       var lastAnimal = null;
@@ -143,7 +147,7 @@
       refill([]);
       function showRound() {
         var selected = [];
-        while (selected.length < slots.length) {
+        while (selected.length < activeSlots.length) {
           if (!animalRound.length) buildAnimalRound();
           if (!animalRound.length) {
             refill(selected.map(function (pick) { return pick.src; }));
@@ -154,7 +158,7 @@
           lastAnimal = animal;
         }
         selected.forEach(function (pick, i) {
-          var slot = slots[i];
+          var slot = activeSlots[i];
           var img = slot.querySelector('img');
           if (!img) {
             img = document.createElement('img');

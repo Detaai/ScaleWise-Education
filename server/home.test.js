@@ -53,6 +53,36 @@ async function loadPage(animals, storage = new Map(), options = {}) {
   return { photos, events, errors, warnings, timer, delay };
 }
 
+async function loadRoundabout(animals, slotCount) {
+  const slots = Array.from({ length: slotCount }, () => ({
+    hidden: false,
+    classList: { add() {} },
+    querySelector: () => null,
+    appendChild(img) { this.img = img; },
+  }));
+  const errors = [];
+  const grid = {
+    dataset: { manifest: 'manifest.json', rotateSeconds: '0' },
+    querySelectorAll: () => slots,
+    classList: { add() {}, remove() {} },
+  };
+  const document = {
+    querySelectorAll: () => [],
+    getElementById: () => grid,
+    createElement: () => ({}),
+  };
+  vm.runInNewContext(script, {
+    document,
+    window: { matchMedia: () => ({ matches: false }) },
+    fetch: async () => ({ ok: true, json: async () => ({ animals }) }),
+    console: { error: (...args) => errors.push(args) },
+    setInterval() {},
+    setTimeout() {},
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  return { slots, errors };
+}
+
 const animals = {
   'Animal 1': [
     'images/round-about/Animal 1/BallPython-image-1.png',
@@ -154,6 +184,18 @@ test('automatic rotation can be off and respects reduced motion', async () => {
   const before = reduced.photos[0].src;
   reduced.timer();
   assert.equal(reduced.photos[0].src, before);
+});
+
+test('photo roundabout uses the live animal count instead of fixed slots', async () => {
+  const page = await loadRoundabout({
+    'Animal 1': ['images/round-about/Animal 1/one.png'],
+    'Animal 2': ['images/round-about/Animal 2/two.png'],
+    'Animal 3': ['images/round-about/Animal 3/three.png'],
+  }, 4);
+
+  assert.deepEqual(page.errors, []);
+  assert.deepEqual(page.slots.map(slot => slot.hidden), [false, false, false, true]);
+  assert.equal(new Set(page.slots.slice(0, 3).map(slot => slot.img.src)).size, 3);
 });
 
 test('unified crew rotates only the current animal collection, not removed original cards', async () => {
